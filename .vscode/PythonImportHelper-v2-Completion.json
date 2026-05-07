@@ -1,0 +1,1762 @@
+[
+    {
+        "label": "webbrowser",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "webbrowser",
+        "description": "webbrowser",
+        "detail": "webbrowser",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "subprocess",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "subprocess",
+        "description": "subprocess",
+        "detail": "subprocess",
+        "documentation": {}
+    },
+    {
+        "label": "threading",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "threading",
+        "description": "threading",
+        "detail": "threading",
+        "documentation": {}
+    },
+    {
+        "label": "time",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "time",
+        "description": "time",
+        "detail": "time",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "streamlit",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "streamlit",
+        "description": "streamlit",
+        "detail": "streamlit",
+        "documentation": {}
+    },
+    {
+        "label": "pickle",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pickle",
+        "description": "pickle",
+        "detail": "pickle",
+        "documentation": {}
+    },
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "numpy",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "numpy",
+        "description": "numpy",
+        "detail": "numpy",
+        "documentation": {}
+    },
+    {
+        "label": "TfidfVectorizer",
+        "importPath": "sklearn.feature_extraction.text",
+        "description": "sklearn.feature_extraction.text",
+        "isExtraImport": true,
+        "detail": "sklearn.feature_extraction.text",
+        "documentation": {}
+    },
+    {
+        "label": "TfidfVectorizer",
+        "importPath": "sklearn.feature_extraction.text",
+        "description": "sklearn.feature_extraction.text",
+        "isExtraImport": true,
+        "detail": "sklearn.feature_extraction.text",
+        "documentation": {}
+    },
+    {
+        "label": "TfidfVectorizer",
+        "importPath": "sklearn.feature_extraction.text",
+        "description": "sklearn.feature_extraction.text",
+        "isExtraImport": true,
+        "detail": "sklearn.feature_extraction.text",
+        "documentation": {}
+    },
+    {
+        "label": "TfidfVectorizer",
+        "importPath": "sklearn.feature_extraction.text",
+        "description": "sklearn.feature_extraction.text",
+        "isExtraImport": true,
+        "detail": "sklearn.feature_extraction.text",
+        "documentation": {}
+    },
+    {
+        "label": "StandardScaler",
+        "importPath": "sklearn.preprocessing",
+        "description": "sklearn.preprocessing",
+        "isExtraImport": true,
+        "detail": "sklearn.preprocessing",
+        "documentation": {}
+    },
+    {
+        "label": "LabelEncoder",
+        "importPath": "sklearn.preprocessing",
+        "description": "sklearn.preprocessing",
+        "isExtraImport": true,
+        "detail": "sklearn.preprocessing",
+        "documentation": {}
+    },
+    {
+        "label": "LabelEncoder",
+        "importPath": "sklearn.preprocessing",
+        "description": "sklearn.preprocessing",
+        "isExtraImport": true,
+        "detail": "sklearn.preprocessing",
+        "documentation": {}
+    },
+    {
+        "label": "StandardScaler",
+        "importPath": "sklearn.preprocessing",
+        "description": "sklearn.preprocessing",
+        "isExtraImport": true,
+        "detail": "sklearn.preprocessing",
+        "documentation": {}
+    },
+    {
+        "label": "StandardScaler",
+        "importPath": "sklearn.preprocessing",
+        "description": "sklearn.preprocessing",
+        "isExtraImport": true,
+        "detail": "sklearn.preprocessing",
+        "documentation": {}
+    },
+    {
+        "label": "LabelEncoder",
+        "importPath": "sklearn.preprocessing",
+        "description": "sklearn.preprocessing",
+        "isExtraImport": true,
+        "detail": "sklearn.preprocessing",
+        "documentation": {}
+    },
+    {
+        "label": "StandardScaler",
+        "importPath": "sklearn.preprocessing",
+        "description": "sklearn.preprocessing",
+        "isExtraImport": true,
+        "detail": "sklearn.preprocessing",
+        "documentation": {}
+    },
+    {
+        "label": "LabelEncoder",
+        "importPath": "sklearn.preprocessing",
+        "description": "sklearn.preprocessing",
+        "isExtraImport": true,
+        "detail": "sklearn.preprocessing",
+        "documentation": {}
+    },
+    {
+        "label": "matplotlib",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "matplotlib",
+        "description": "matplotlib",
+        "detail": "matplotlib",
+        "documentation": {}
+    },
+    {
+        "label": "matplotlib.pyplot",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "matplotlib.pyplot",
+        "description": "matplotlib.pyplot",
+        "detail": "matplotlib.pyplot",
+        "documentation": {}
+    },
+    {
+        "label": "seaborn",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "seaborn",
+        "description": "seaborn",
+        "detail": "seaborn",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "warnings",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "warnings",
+        "description": "warnings",
+        "detail": "warnings",
+        "documentation": {}
+    },
+    {
+        "label": "re",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "re",
+        "description": "re",
+        "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "nltk",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "nltk",
+        "description": "nltk",
+        "detail": "nltk",
+        "documentation": {}
+    },
+    {
+        "label": "stopwords",
+        "importPath": "nltk.corpus",
+        "description": "nltk.corpus",
+        "isExtraImport": true,
+        "detail": "nltk.corpus",
+        "documentation": {}
+    },
+    {
+        "label": "stopwords",
+        "importPath": "nltk.corpus",
+        "description": "nltk.corpus",
+        "isExtraImport": true,
+        "detail": "nltk.corpus",
+        "documentation": {}
+    },
+    {
+        "label": "word_tokenize",
+        "importPath": "nltk.tokenize",
+        "description": "nltk.tokenize",
+        "isExtraImport": true,
+        "detail": "nltk.tokenize",
+        "documentation": {}
+    },
+    {
+        "label": "word_tokenize",
+        "importPath": "nltk.tokenize",
+        "description": "nltk.tokenize",
+        "isExtraImport": true,
+        "detail": "nltk.tokenize",
+        "documentation": {}
+    },
+    {
+        "label": "WordNetLemmatizer",
+        "importPath": "nltk.stem",
+        "description": "nltk.stem",
+        "isExtraImport": true,
+        "detail": "nltk.stem",
+        "documentation": {}
+    },
+    {
+        "label": "WordNetLemmatizer",
+        "importPath": "nltk.stem",
+        "description": "nltk.stem",
+        "isExtraImport": true,
+        "detail": "nltk.stem",
+        "documentation": {}
+    },
+    {
+        "label": "train_test_split",
+        "importPath": "sklearn.model_selection",
+        "description": "sklearn.model_selection",
+        "isExtraImport": true,
+        "detail": "sklearn.model_selection",
+        "documentation": {}
+    },
+    {
+        "label": "GridSearchCV",
+        "importPath": "sklearn.model_selection",
+        "description": "sklearn.model_selection",
+        "isExtraImport": true,
+        "detail": "sklearn.model_selection",
+        "documentation": {}
+    },
+    {
+        "label": "cross_val_score",
+        "importPath": "sklearn.model_selection",
+        "description": "sklearn.model_selection",
+        "isExtraImport": true,
+        "detail": "sklearn.model_selection",
+        "documentation": {}
+    },
+    {
+        "label": "RandomForestClassifier",
+        "importPath": "sklearn.ensemble",
+        "description": "sklearn.ensemble",
+        "isExtraImport": true,
+        "detail": "sklearn.ensemble",
+        "documentation": {}
+    },
+    {
+        "label": "GradientBoostingClassifier",
+        "importPath": "sklearn.ensemble",
+        "description": "sklearn.ensemble",
+        "isExtraImport": true,
+        "detail": "sklearn.ensemble",
+        "documentation": {}
+    },
+    {
+        "label": "LogisticRegression",
+        "importPath": "sklearn.linear_model",
+        "description": "sklearn.linear_model",
+        "isExtraImport": true,
+        "detail": "sklearn.linear_model",
+        "documentation": {}
+    },
+    {
+        "label": "SVC",
+        "importPath": "sklearn.svm",
+        "description": "sklearn.svm",
+        "isExtraImport": true,
+        "detail": "sklearn.svm",
+        "documentation": {}
+    },
+    {
+        "label": "MultinomialNB",
+        "importPath": "sklearn.naive_bayes",
+        "description": "sklearn.naive_bayes",
+        "isExtraImport": true,
+        "detail": "sklearn.naive_bayes",
+        "documentation": {}
+    },
+    {
+        "label": "classification_report",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "confusion_matrix",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "accuracy_score",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "precision_score",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "recall_score",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "f1_score",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "xgboost",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "xgboost",
+        "description": "xgboost",
+        "detail": "xgboost",
+        "documentation": {}
+    },
+    {
+        "label": "argparse",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "argparse",
+        "description": "argparse",
+        "detail": "argparse",
+        "documentation": {}
+    },
+    {
+        "label": "signal",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "signal",
+        "description": "signal",
+        "detail": "signal",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Tuple",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "field",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "field",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "field",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "Console",
+        "importPath": "rich.console",
+        "description": "rich.console",
+        "isExtraImport": true,
+        "detail": "rich.console",
+        "documentation": {}
+    },
+    {
+        "label": "Table",
+        "importPath": "rich.table",
+        "description": "rich.table",
+        "isExtraImport": true,
+        "detail": "rich.table",
+        "documentation": {}
+    },
+    {
+        "label": "Progress",
+        "importPath": "rich.progress",
+        "description": "rich.progress",
+        "isExtraImport": true,
+        "detail": "rich.progress",
+        "documentation": {}
+    },
+    {
+        "label": "SpinnerColumn",
+        "importPath": "rich.progress",
+        "description": "rich.progress",
+        "isExtraImport": true,
+        "detail": "rich.progress",
+        "documentation": {}
+    },
+    {
+        "label": "TextColumn",
+        "importPath": "rich.progress",
+        "description": "rich.progress",
+        "isExtraImport": true,
+        "detail": "rich.progress",
+        "documentation": {}
+    },
+    {
+        "label": "Panel",
+        "importPath": "rich.panel",
+        "description": "rich.panel",
+        "isExtraImport": true,
+        "detail": "rich.panel",
+        "documentation": {}
+    },
+    {
+        "label": "Style",
+        "importPath": "rich.style",
+        "description": "rich.style",
+        "isExtraImport": true,
+        "detail": "rich.style",
+        "documentation": {}
+    },
+    {
+        "label": "Text",
+        "importPath": "rich.text",
+        "description": "rich.text",
+        "isExtraImport": true,
+        "detail": "rich.text",
+        "documentation": {}
+    },
+    {
+        "label": "Live",
+        "importPath": "rich.live",
+        "description": "rich.live",
+        "isExtraImport": true,
+        "detail": "rich.live",
+        "documentation": {}
+    },
+    {
+        "label": "Layout",
+        "importPath": "rich.layout",
+        "description": "rich.layout",
+        "isExtraImport": true,
+        "detail": "rich.layout",
+        "documentation": {}
+    },
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "jsonify",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template_string",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template_string",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "jsonify",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "jsonify",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template_string",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "jsonify",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template_string",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "CORS",
+        "importPath": "flask_cors",
+        "description": "flask_cors",
+        "isExtraImport": true,
+        "detail": "flask_cors",
+        "documentation": {}
+    },
+    {
+        "label": "CORS",
+        "importPath": "flask_cors",
+        "description": "flask_cors",
+        "isExtraImport": true,
+        "detail": "flask_cors",
+        "documentation": {}
+    },
+    {
+        "label": "CORS",
+        "importPath": "flask_cors",
+        "description": "flask_cors",
+        "isExtraImport": true,
+        "detail": "flask_cors",
+        "documentation": {}
+    },
+    {
+        "label": "CORS",
+        "importPath": "flask_cors",
+        "description": "flask_cors",
+        "isExtraImport": true,
+        "detail": "flask_cors",
+        "documentation": {}
+    },
+    {
+        "label": "hstack",
+        "importPath": "scipy.sparse",
+        "description": "scipy.sparse",
+        "isExtraImport": true,
+        "detail": "scipy.sparse",
+        "documentation": {}
+    },
+    {
+        "label": "hashlib",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "hashlib",
+        "description": "hashlib",
+        "detail": "hashlib",
+        "documentation": {}
+    },
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "lru_cache",
+        "importPath": "functools",
+        "description": "functools",
+        "isExtraImport": true,
+        "detail": "functools",
+        "documentation": {}
+    },
+    {
+        "label": "ProjectAligner",
+        "kind": 6,
+        "importPath": "aligned_ultra_interface",
+        "description": "aligned_ultra_interface",
+        "peekOfCode": "class ProjectAligner:\n    def __init__(self):\n        self.project_root = Path.cwd()\n        self.interface_file = self.project_root / \"ultra_creative_medical_ai.html\"\n        self.api_file = self.project_root / \"symptom_api_fixed.py\"\n        self.launcher_file = self.project_root / \"launch_ultra_interface.py\"\n    def check_project_structure(self):\n        \"\"\"Check all project files are properly aligned\"\"\"\n        print(\"CHECKING PROJECT ALIGNMENT...\")\n        print(\"=\" * 50)",
+        "detail": "aligned_ultra_interface",
+        "documentation": {}
+    },
+    {
+        "label": "check_interface_file",
+        "kind": 2,
+        "importPath": "aligned_ultra_interface",
+        "description": "aligned_ultra_interface",
+        "peekOfCode": "def check_interface_file():\n    \"\"\"Check if ultra-creative interface exists\"\"\"\n    interface_path = Path(\"ultra_creative_medical_ai.html\")\n    if interface_path.exists():\n        print(\"Ultra-Creative Medical AI Interface Found\")\n        return str(interface_path.absolute())\n    else:\n        print(\"Interface file not found!\")\n        return None\ndef start_api_server():",
+        "detail": "aligned_ultra_interface",
+        "documentation": {}
+    },
+    {
+        "label": "start_api_server",
+        "kind": 2,
+        "importPath": "aligned_ultra_interface",
+        "description": "aligned_ultra_interface",
+        "peekOfCode": "def start_api_server():\n    \"\"\"Start API server if available\"\"\"\n    try:\n        import subprocess\n        print(\"Starting API Server...\")\n        subprocess.Popen([sys.executable, \"symptom_api_fixed.py\"], \n                       stdout=subprocess.DEVNULL, \n                       stderr=subprocess.DEVNULL)\n        time.sleep(2)  # Give server time to start\n        print(\"API Server Started on http://localhost:5000\")",
+        "detail": "aligned_ultra_interface",
+        "documentation": {}
+    },
+    {
+        "label": "launch_interface",
+        "kind": 2,
+        "importPath": "aligned_ultra_interface",
+        "description": "aligned_ultra_interface",
+        "peekOfCode": "def launch_interface(interface_path, api_running=False):\n    \"\"\"Launch ultra-creative medical AI interface\"\"\"\n    try:\n        # Convert to file URL\n        file_url = f\"file:///{interface_path.replace(os.sep, '/')}\"\n        print(\"Launching Ultra-Creative NeuralMed AI System...\")\n        print(f\"Opening: {file_url}\")\n        print(\"Features: Holographic UI, Voice Input, 100+ Symptoms, 13 Disease Categories\")\n        print(\"AI Status: QUANTUM READY\")\n        print(\"System: Futuristic Medical Diagnosis v2.0\")",
+        "detail": "aligned_ultra_interface",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "aligned_ultra_interface",
+        "description": "aligned_ultra_interface",
+        "peekOfCode": "def main():\n    \"\"\"Main launcher function\"\"\"\n    print(\"NEURALMED AI - ULTRA-CREATIVE MEDICAL DIAGNOSIS SYSTEM\")\n    print(\"=\" * 60)\n    print(\"Futuristic Medical Interface with Quantum AI Capabilities\")\n    print(\"Version 2.0 - Enhanced with 100+ Symptoms & 13 Disease Categories\")\n    print(\"=\" * 60)\n    # Check for interface file\n    interface_path = check_interface_file()\n    if not interface_path:",
+        "detail": "aligned_ultra_interface",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "aligned_ultra_interface",
+        "description": "aligned_ultra_interface",
+        "peekOfCode": "def main():\n    \"\"\"Main alignment function\"\"\"\n    aligner = ProjectAligner()\n    success = aligner.run_alignment()\n    if success:\n        print(\"\\\\nProject alignment completed successfully!\")\n        print(\"Ready to launch ultra-creative medical AI!\")\n    else:\n        print(\"\\\\nProject alignment failed\")\n        sys.exit(1)",
+        "detail": "aligned_ultra_interface",
+        "documentation": {}
+    },
+    {
+        "label": "load_model",
+        "kind": 2,
+        "importPath": "drug_dashboard",
+        "description": "drug_dashboard",
+        "peekOfCode": "def load_model():\n    with open('drug_classifier_model.pkl', 'rb') as f:\n        model_data = pickle.load(f)\n    return model_data\n# Preprocess text function\ndef preprocess_text(text):\n    import re\n    import nltk\n    from nltk.corpus import stopwords\n    from nltk.tokenize import word_tokenize",
+        "detail": "drug_dashboard",
+        "documentation": {}
+    },
+    {
+        "label": "preprocess_text",
+        "kind": 2,
+        "importPath": "drug_dashboard",
+        "description": "drug_dashboard",
+        "peekOfCode": "def preprocess_text(text):\n    import re\n    import nltk\n    from nltk.corpus import stopwords\n    from nltk.tokenize import word_tokenize\n    from nltk.stem import WordNetLemmatizer\n    if pd.isna(text) or text == '':\n        return \"\"\n    text = text.lower()\n    text = re.sub(r'[^a-zA-Z\\s]', '', text)",
+        "detail": "drug_dashboard",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "drug_dashboard",
+        "description": "drug_dashboard",
+        "peekOfCode": "def main():\n    st.title(\"Drug Review Classifier - Patient Condition Prediction\")\n    st.markdown(\"\"\"\n    This application predicts patient conditions (Depression, High Blood Pressure, Type 2 Diabetes)\n    based on drug reviews and symptoms.\n    \"\"\")\n    # Load model\n    model_data = load_model()\n    model = model_data['model']\n    vectorizer = model_data['vectorizer']",
+        "detail": "drug_dashboard",
+        "documentation": {}
+    },
+    {
+        "label": "DrugReviewClassifier",
+        "kind": 6,
+        "importPath": "drug_review_classifier",
+        "description": "drug_review_classifier",
+        "peekOfCode": "class DrugReviewClassifier:\n    \"\"\"\n    Complete machine learning pipeline for drug review classification\n    \"\"\"\n    def __init__(self):\n        self.train_data = None\n        self.test_data = None\n        self.model = None\n        self.vectorizer = None\n        self.scaler = None",
+        "detail": "drug_review_classifier",
+        "documentation": {}
+    },
+    {
+        "label": "load_model",
+        "kind": 2,
+        "importPath": "drug_review_classifier",
+        "description": "drug_review_classifier",
+        "peekOfCode": "def load_model():\n    with open('drug_classifier_model.pkl', 'rb') as f:\n        model_data = pickle.load(f)\n    return model_data\n# Preprocess text function\ndef preprocess_text(text):\n    import re\n    import nltk\n    from nltk.corpus import stopwords\n    from nltk.tokenize import word_tokenize",
+        "detail": "drug_review_classifier",
+        "documentation": {}
+    },
+    {
+        "label": "preprocess_text",
+        "kind": 2,
+        "importPath": "drug_review_classifier",
+        "description": "drug_review_classifier",
+        "peekOfCode": "def preprocess_text(text):\n    import re\n    import nltk\n    from nltk.corpus import stopwords\n    from nltk.tokenize import word_tokenize\n    from nltk.stem import WordNetLemmatizer\n    if pd.isna(text) or text == '':\n        return \"\"\n    text = text.lower()\n    text = re.sub(r'[^a-zA-Z\\\\s]', '', text)",
+        "detail": "drug_review_classifier",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "drug_review_classifier",
+        "description": "drug_review_classifier",
+        "peekOfCode": "def main():\n    st.title(\"Drug Review Classifier - Patient Condition Prediction\")\n    st.markdown(\"\"\"\n    This application predicts patient conditions (Depression, High Blood Pressure, Type 2 Diabetes)\n    based on drug reviews and symptoms.\n    \"\"\")\n    # Load model\n    model_data = load_model()\n    model = model_data['model']\n    vectorizer = model_data['vectorizer']",
+        "detail": "drug_review_classifier",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "drug_review_classifier",
+        "description": "drug_review_classifier",
+        "peekOfCode": "def main():\n    \"\"\"\n    Main function to run the complete pipeline\n    \"\"\"\n    print(\"DRUG REVIEW CLASSIFIER - MACHINE LEARNING PIPELINE\")\n    print(\"=\" * 60)\n    # Initialize classifier\n    classifier = DrugReviewClassifier()\n    # Step 1: Load data\n    if not classifier.load_data():",
+        "detail": "drug_review_classifier",
+        "documentation": {}
+    },
+    {
+        "label": "check_interface_file",
+        "kind": 2,
+        "importPath": "launch_aligned",
+        "description": "launch_aligned",
+        "peekOfCode": "def check_interface_file():\n    \"\"\"Check if ultra-creative interface exists\"\"\"\n    interface_path = Path(\"ultra_creative_medical_ai.html\")\n    if interface_path.exists():\n        print(\"Ultra-Creative Medical AI Interface Found\")\n        return str(interface_path.absolute())\n    else:\n        print(\"Interface file not found!\")\n        return None\ndef start_api_server():",
+        "detail": "launch_aligned",
+        "documentation": {}
+    },
+    {
+        "label": "start_api_server",
+        "kind": 2,
+        "importPath": "launch_aligned",
+        "description": "launch_aligned",
+        "peekOfCode": "def start_api_server():\n    \"\"\"Start API server if available\"\"\"\n    try:\n        print(\"Starting API Server...\")\n        subprocess.Popen([sys.executable, \"symptom_api_fixed.py\"], \n                       stdout=subprocess.DEVNULL, \n                       stderr=subprocess.DEVNULL)\n        time.sleep(2)  # Give server time to start\n        print(\"API Server Started on http://localhost:5000\")\n        return True",
+        "detail": "launch_aligned",
+        "documentation": {}
+    },
+    {
+        "label": "launch_interface",
+        "kind": 2,
+        "importPath": "launch_aligned",
+        "description": "launch_aligned",
+        "peekOfCode": "def launch_interface(interface_path, api_running=False):\n    \"\"\"Launch ultra-creative medical AI interface\"\"\"\n    try:\n        # Convert to file URL\n        file_url = f\"file:///{interface_path.replace(os.sep, '/')}\"\n        print(\"Launching Ultra-Creative NeuralMed AI System...\")\n        print(f\"Opening: {file_url}\")\n        print(\"Features: Holographic UI, Voice Input, 100+ Symptoms, 13 Disease Categories\")\n        print(\"AI Status: QUANTUM READY\")\n        print(\"System: Futuristic Medical Diagnosis v2.0\")",
+        "detail": "launch_aligned",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "launch_aligned",
+        "description": "launch_aligned",
+        "peekOfCode": "def main():\n    \"\"\"Main launcher function\"\"\"\n    print(\"NEURALMED AI - ULTRA-CREATIVE MEDICAL DIAGNOSIS SYSTEM\")\n    print(\"=\" * 60)\n    print(\"Futuristic Medical Interface with Quantum AI Capabilities\")\n    print(\"Version 2.0 - Enhanced with 100+ Symptoms & 13 Disease Categories\")\n    print(\"=\" * 60)\n    # Check for interface file\n    interface_path = check_interface_file()\n    if not interface_path:",
+        "detail": "launch_aligned",
+        "documentation": {}
+    },
+    {
+        "label": "check_interface_file",
+        "kind": 2,
+        "importPath": "launch_fixed_interface",
+        "description": "launch_fixed_interface",
+        "peekOfCode": "def check_interface_file():\n    \"\"\"Check if fixed interface exists\"\"\"\n    interface_path = Path(\"ultra_creative_medical_ai_fixed.html\")\n    if interface_path.exists():\n        print(\"Medical AI Interface (3 Diseases) Found\")\n        return str(interface_path.absolute())\n    else:\n        print(\"Interface file not found!\")\n        return None\ndef start_api_server():",
+        "detail": "launch_fixed_interface",
+        "documentation": {}
+    },
+    {
+        "label": "start_api_server",
+        "kind": 2,
+        "importPath": "launch_fixed_interface",
+        "description": "launch_fixed_interface",
+        "peekOfCode": "def start_api_server():\n    \"\"\"Start API server if available\"\"\"\n    try:\n        print(\"Starting API Server...\")\n        subprocess.Popen([sys.executable, \"symptom_api_fixed.py\"], \n                       stdout=subprocess.DEVNULL, \n                       stderr=subprocess.DEVNULL)\n        time.sleep(2)  # Give server time to start\n        print(\"API Server Started on http://localhost:5000\")\n        return True",
+        "detail": "launch_fixed_interface",
+        "documentation": {}
+    },
+    {
+        "label": "launch_interface",
+        "kind": 2,
+        "importPath": "launch_fixed_interface",
+        "description": "launch_fixed_interface",
+        "peekOfCode": "def launch_interface(interface_path, api_running=False):\n    \"\"\"Launch medical AI interface\"\"\"\n    try:\n        # Convert to file URL\n        file_url = f\"file:///{interface_path.replace(os.sep, '/')}\"\n        print(\"Launching Medical AI Diagnosis System...\")\n        print(f\"Opening: {file_url}\")\n        print(\"Features: Futuristic UI, Voice Input, 3 Disease Detection\")\n        print(\"AI Status: READY\")\n        print(\"System: Medical Diagnosis v2.0 - Dataset Specific\")",
+        "detail": "launch_fixed_interface",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "launch_fixed_interface",
+        "description": "launch_fixed_interface",
+        "peekOfCode": "def main():\n    \"\"\"Main launcher function\"\"\"\n    print(\"MEDICAL AI - DATASET SPECIFIC DIAGNOSIS SYSTEM\")\n    print(\"=\" * 60)\n    print(\"Medical Interface trained on 3 diseases from original dataset\")\n    print(\"Version 2.0 - Depression, High BP, Type 2 Diabetes only\")\n    print(\"=\" * 60)\n    # Check for interface file\n    interface_path = check_interface_file()\n    if not interface_path:",
+        "detail": "launch_fixed_interface",
+        "documentation": {}
+    },
+    {
+        "label": "check_interface_file",
+        "kind": 2,
+        "importPath": "launch_ultra_interface",
+        "description": "launch_ultra_interface",
+        "peekOfCode": "def check_interface_file():\n    \"\"\"Check if ultra-creative interface exists\"\"\"\n    interface_path = Path(\"ultra_creative_medical_ai.html\")\n    if interface_path.exists():\n        print(\"Ultra-Creative Medical AI Interface Found\")\n        return str(interface_path.absolute())\n    else:\n        print(\"Interface file not found!\")\n        return None\ndef start_api_server():",
+        "detail": "launch_ultra_interface",
+        "documentation": {}
+    },
+    {
+        "label": "start_api_server",
+        "kind": 2,
+        "importPath": "launch_ultra_interface",
+        "description": "launch_ultra_interface",
+        "peekOfCode": "def start_api_server():\n    \"\"\"Start API server if available\"\"\"\n    try:\n        import subprocess\n        print(\"Starting API Server...\")\n        subprocess.Popen([sys.executable, \"symptom_api_fixed.py\"], \n                       stdout=subprocess.DEVNULL, \n                       stderr=subprocess.DEVNULL)\n        time.sleep(2)  # Give server time to start\n        print(\"API Server Started on http://localhost:5000\")",
+        "detail": "launch_ultra_interface",
+        "documentation": {}
+    },
+    {
+        "label": "launch_interface",
+        "kind": 2,
+        "importPath": "launch_ultra_interface",
+        "description": "launch_ultra_interface",
+        "peekOfCode": "def launch_interface(interface_path, api_running=False):\n    \"\"\"Launch ultra-creative medical AI interface\"\"\"\n    try:\n        # Convert to file URL\n        file_url = f\"file:///{interface_path.replace(os.sep, '/')}\"\n        print(\"Launching Ultra-Creative NeuralMed AI System...\")\n        print(f\"Opening: {file_url}\")\n        print(\"Features: Holographic UI, Voice Input, 100+ Symptoms, 13 Disease Categories\")\n        print(\"AI Status: QUANTUM READY\")\n        print(\"System: Futuristic Medical Diagnosis v2.0\")",
+        "detail": "launch_ultra_interface",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "launch_ultra_interface",
+        "description": "launch_ultra_interface",
+        "peekOfCode": "def main():\n    \"\"\"Main launcher function\"\"\"\n    print(\"NEURALMED AI - ULTRA-CREATIVE MEDICAL DIAGNOSIS SYSTEM\")\n    print(\"=\" * 60)\n    print(\"Futuristic Medical Interface with Quantum AI Capabilities\")\n    print(\"Version 2.0 - Enhanced with 100+ Symptoms & 13 Disease Categories\")\n    print(\"=\" * 60)\n    # Check for interface file\n    interface_path = check_interface_file()\n    if not interface_path:",
+        "detail": "launch_ultra_interface",
+        "documentation": {}
+    },
+    {
+        "label": "SystemDiagnostic",
+        "kind": 6,
+        "importPath": "run_smart_interface",
+        "description": "run_smart_interface",
+        "peekOfCode": "class SystemDiagnostic:\n    \"\"\"Health check results for our pharmaceutical AI\"\"\"\n    deps_healthy: bool\n    data_present: bool\n    model_trained: bool\n    wisdom_ready: bool\n    def all_systems_go(self) -> bool:\n        return all([self.deps_healthy, self.data_present])\nclass PharmaMindLauncher:\n    \"\"\"The grand conductor of our pharmaceutical symphony\"\"\"",
+        "detail": "run_smart_interface",
+        "documentation": {}
+    },
+    {
+        "label": "PharmaMindLauncher",
+        "kind": 6,
+        "importPath": "run_smart_interface",
+        "description": "run_smart_interface",
+        "peekOfCode": "class PharmaMindLauncher:\n    \"\"\"The grand conductor of our pharmaceutical symphony\"\"\"\n    def __init__(self):\n        self.console = Console()\n        self.required_potions = {\n            'flask': '🏺 Flask - The API Alchemist',\n            'flask-cors': '🌐 CORS - Cross-Realm Gateway',\n            'pandas': '🐼 Pandas - Data Manipulation Druid',\n            'numpy': '🔢 NumPy - Numerical Enchanter',\n            'scikit-learn': '🤖 Scikit-Learn - Learning Shaman',",
+        "detail": "run_smart_interface",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "run_smart_interface",
+        "description": "run_smart_interface",
+        "peekOfCode": "def main():\n    parser = argparse.ArgumentParser(\n        description='🧬 Pharma-Mind: The Smart Drug Review Oracle',\n        formatter_class=argparse.RawDescriptionHelpFormatter,\n        epilog=\"\"\"\nExamples of pharmaceutical rituals:\n  python pharma_mind.py                           # Awaken with existing wisdom\n  python pharma_mind.py --enlighten               # Re-forge neural pathways\n  python pharma_mind.py --portal 8080             # Open a different gateway\n  python pharma_mind.py --diagnose                # Check system health",
+        "detail": "run_smart_interface",
+        "documentation": {}
+    },
+    {
+        "label": "console",
+        "kind": 5,
+        "importPath": "run_smart_interface",
+        "description": "run_smart_interface",
+        "peekOfCode": "console = Console()\n# 🎨 Color Palette of Medical Wisdom\nCOLORS = {\n    'pharma': 'bold cyan',\n    'success': 'bold green',\n    'warning': 'bold yellow',\n    'error': 'bold red',\n    'magic': 'bold magenta',\n    'info': 'bold blue',\n    'neural': 'purple',",
+        "detail": "run_smart_interface",
+        "documentation": {}
+    },
+    {
+        "label": "COLORS",
+        "kind": 5,
+        "importPath": "run_smart_interface",
+        "description": "run_smart_interface",
+        "peekOfCode": "COLORS = {\n    'pharma': 'bold cyan',\n    'success': 'bold green',\n    'warning': 'bold yellow',\n    'error': 'bold red',\n    'magic': 'bold magenta',\n    'info': 'bold blue',\n    'neural': 'purple',\n}\n# 🧪 Pharmaceutical Emoji Dictionary",
+        "detail": "run_smart_interface",
+        "documentation": {}
+    },
+    {
+        "label": "EMOJIS",
+        "kind": 5,
+        "importPath": "run_smart_interface",
+        "description": "run_smart_interface",
+        "peekOfCode": "EMOJIS = {\n    'pill': '💊',\n    'brain': '🧠',\n    'gear': '⚙️',\n    'chart': '📊',\n    'rocket': '🚀',\n    'check': '✅',\n    'cross': '❌',\n    'magic': '✨',\n    'flask': '🧪',",
+        "detail": "run_smart_interface",
+        "documentation": {}
+    },
+    {
+        "label": "load_model",
+        "kind": 2,
+        "importPath": "smart_drug_api",
+        "description": "smart_drug_api",
+        "peekOfCode": "def load_model():\n    \"\"\"Load the trained model and preprocessing components\"\"\"\n    global model_data, model, vectorizer, scaler, label_encoder\n    try:\n        # Try to load the saved model\n        if os.path.exists('drug_classifier_model.pkl'):\n            with open('drug_classifier_model.pkl', 'rb') as f:\n                model_data = pickle.load(f)\n            model = model_data['model']\n            vectorizer = model_data['vectorizer']",
+        "detail": "smart_drug_api",
+        "documentation": {}
+    },
+    {
+        "label": "preprocess_text",
+        "kind": 2,
+        "importPath": "smart_drug_api",
+        "description": "smart_drug_api",
+        "peekOfCode": "def preprocess_text(text):\n    \"\"\"Preprocess text data for NLP\"\"\"\n    if pd.isna(text) or text == '':\n        return \"\"\n    # Convert to lowercase\n    text = text.lower()\n    # Remove special characters and numbers\n    text = re.sub(r'[^a-zA-Z\\s]', '', text)\n    # Tokenize\n    tokens = word_tokenize(text)",
+        "detail": "smart_drug_api",
+        "documentation": {}
+    },
+    {
+        "label": "analyze_sentiment",
+        "kind": 2,
+        "importPath": "smart_drug_api",
+        "description": "smart_drug_api",
+        "peekOfCode": "def analyze_sentiment(text):\n    \"\"\"Simple sentiment analysis\"\"\"\n    positive_words = ['good', 'great', 'excellent', 'effective', 'helped', 'improved', 'better', 'relief']\n    negative_words = ['bad', 'terrible', 'worse', 'ineffective', 'side', 'problem', 'pain', 'worse']\n    words = text.lower().split()\n    score = 50  # neutral\n    for word in words:\n        if word in positive_words:\n            score += 10\n        if word in negative_words:",
+        "detail": "smart_drug_api",
+        "documentation": {}
+    },
+    {
+        "label": "get_recommendations",
+        "kind": 2,
+        "importPath": "smart_drug_api",
+        "description": "smart_drug_api",
+        "peekOfCode": "def get_recommendations(condition):\n    \"\"\"Get recommendations based on condition\"\"\"\n    recommendations = {\n        'Depression': [\n            'Consider SSRIs or SNRIs as first-line treatment',\n            'Monitor for mood changes and side effects',\n            'Regular follow-up recommended every 4-6 weeks',\n            'Consider therapy alongside medication'\n        ],\n        'High Blood Pressure': [",
+        "detail": "smart_drug_api",
+        "documentation": {}
+    },
+    {
+        "label": "home",
+        "kind": 2,
+        "importPath": "smart_drug_api",
+        "description": "smart_drug_api",
+        "peekOfCode": "def home():\n    \"\"\"Serve the main interface\"\"\"\n    return render_template_string(open('smart_drug_interface.html').read())\n@app.route('/api/predict', methods=['POST'])\ndef predict():\n    \"\"\"API endpoint for making predictions\"\"\"\n    try:\n        data = request.json\n        drug_name = data.get('drugName', '')\n        rating = int(data.get('rating', 5))",
+        "detail": "smart_drug_api",
+        "documentation": {}
+    },
+    {
+        "label": "predict",
+        "kind": 2,
+        "importPath": "smart_drug_api",
+        "description": "smart_drug_api",
+        "peekOfCode": "def predict():\n    \"\"\"API endpoint for making predictions\"\"\"\n    try:\n        data = request.json\n        drug_name = data.get('drugName', '')\n        rating = int(data.get('rating', 5))\n        review_text = data.get('reviewText', '')\n        if not drug_name or not review_text:\n            return jsonify({'error': 'Drug name and review text are required'}), 400\n        if model is None:",
+        "detail": "smart_drug_api",
+        "documentation": {}
+    },
+    {
+        "label": "health",
+        "kind": 2,
+        "importPath": "smart_drug_api",
+        "description": "smart_drug_api",
+        "peekOfCode": "def health():\n    \"\"\"Health check endpoint\"\"\"\n    return jsonify({\n        'status': 'healthy',\n        'model_loaded': model is not None,\n        'version': '1.0.0'\n    })\nif __name__ == '__main__':\n    # Download NLTK data if needed\n    try:",
+        "detail": "smart_drug_api",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "smart_drug_api",
+        "description": "smart_drug_api",
+        "peekOfCode": "app = Flask(__name__)\nCORS(app)\n# Global variables for model components\nmodel_data = None\nmodel = None\nvectorizer = None\nscaler = None\nlabel_encoder = None\ndef load_model():\n    \"\"\"Load the trained model and preprocessing components\"\"\"",
+        "detail": "smart_drug_api",
+        "documentation": {}
+    },
+    {
+        "label": "model_data",
+        "kind": 5,
+        "importPath": "smart_drug_api",
+        "description": "smart_drug_api",
+        "peekOfCode": "model_data = None\nmodel = None\nvectorizer = None\nscaler = None\nlabel_encoder = None\ndef load_model():\n    \"\"\"Load the trained model and preprocessing components\"\"\"\n    global model_data, model, vectorizer, scaler, label_encoder\n    try:\n        # Try to load the saved model",
+        "detail": "smart_drug_api",
+        "documentation": {}
+    },
+    {
+        "label": "model",
+        "kind": 5,
+        "importPath": "smart_drug_api",
+        "description": "smart_drug_api",
+        "peekOfCode": "model = None\nvectorizer = None\nscaler = None\nlabel_encoder = None\ndef load_model():\n    \"\"\"Load the trained model and preprocessing components\"\"\"\n    global model_data, model, vectorizer, scaler, label_encoder\n    try:\n        # Try to load the saved model\n        if os.path.exists('drug_classifier_model.pkl'):",
+        "detail": "smart_drug_api",
+        "documentation": {}
+    },
+    {
+        "label": "vectorizer",
+        "kind": 5,
+        "importPath": "smart_drug_api",
+        "description": "smart_drug_api",
+        "peekOfCode": "vectorizer = None\nscaler = None\nlabel_encoder = None\ndef load_model():\n    \"\"\"Load the trained model and preprocessing components\"\"\"\n    global model_data, model, vectorizer, scaler, label_encoder\n    try:\n        # Try to load the saved model\n        if os.path.exists('drug_classifier_model.pkl'):\n            with open('drug_classifier_model.pkl', 'rb') as f:",
+        "detail": "smart_drug_api",
+        "documentation": {}
+    },
+    {
+        "label": "scaler",
+        "kind": 5,
+        "importPath": "smart_drug_api",
+        "description": "smart_drug_api",
+        "peekOfCode": "scaler = None\nlabel_encoder = None\ndef load_model():\n    \"\"\"Load the trained model and preprocessing components\"\"\"\n    global model_data, model, vectorizer, scaler, label_encoder\n    try:\n        # Try to load the saved model\n        if os.path.exists('drug_classifier_model.pkl'):\n            with open('drug_classifier_model.pkl', 'rb') as f:\n                model_data = pickle.load(f)",
+        "detail": "smart_drug_api",
+        "documentation": {}
+    },
+    {
+        "label": "label_encoder",
+        "kind": 5,
+        "importPath": "smart_drug_api",
+        "description": "smart_drug_api",
+        "peekOfCode": "label_encoder = None\ndef load_model():\n    \"\"\"Load the trained model and preprocessing components\"\"\"\n    global model_data, model, vectorizer, scaler, label_encoder\n    try:\n        # Try to load the saved model\n        if os.path.exists('drug_classifier_model.pkl'):\n            with open('drug_classifier_model.pkl', 'rb') as f:\n                model_data = pickle.load(f)\n            model = model_data['model']",
+        "detail": "smart_drug_api",
+        "documentation": {}
+    },
+    {
+        "label": "AlchemicalVision",
+        "kind": 6,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "class AlchemicalVision:\n    \"\"\"A sacred vision from the pharmaceutical oracle\"\"\"\n    condition: str\n    confidence: float\n    probabilities: List[Dict]\n    recommendations: List[str]\n    medications: List[Dict]\n    sentiment: float\n    ancient_wisdom: Dict\n    vision_id: str",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "PharmaceuticalOracle",
+        "kind": 6,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "class PharmaceuticalOracle:\n    \"\"\"The grand alchemist that transmutes reviews into wisdom\"\"\"\n    def __init__(self):\n        self.pharmacopoeia = PHARMACOPOEIA\n        self.treatment_scrolls = TREATMENT_SCROLLS\n        self.medication_grimoire = MEDICATION_GRIMOIRE\n        self.vision_counter = 0\n    def analyze_review_sentiment(self, review_text: str) -> float:\n        \"\"\"Analyze the emotional essence of a review\"\"\"\n        positive_words = ['effective', 'great', 'excellent', 'good', 'amazing', ",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "home",
+        "kind": 2,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "def home():\n    \"\"\"The Oracle's Sacred Interface\"\"\"\n    return interface_html\n@app.route('/api/predict', methods=['POST'])\ndef predict():\n    \"\"\"🧪 Transmute drug review into alchemical wisdom\"\"\"\n    try:\n        data = request.json\n        drug_name = data.get('drugName', '')\n        rating = data.get('rating', 5)",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "predict",
+        "kind": 2,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "def predict():\n    \"\"\"🧪 Transmute drug review into alchemical wisdom\"\"\"\n    try:\n        data = request.json\n        drug_name = data.get('drugName', '')\n        rating = data.get('rating', 5)\n        review_text = data.get('reviewText', '')\n        if not drug_name or not review_text:\n            return jsonify({\n                'error': 'The oracle requires both a potion name and your experience',",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "health",
+        "kind": 2,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "def health():\n    \"\"\"💚 Check the Oracle's vital signs\"\"\"\n    return jsonify({\n        'status': 'The oracle pulses with ancient wisdom',\n        'oracleName': app.config['ORACLE_NAME'],\n        'version': app.config['ORACLE_VERSION'],\n        'awakeningTime': app.config['AWAKENING_TIME'],\n        'visionsChanneled': pharma_oracle.vision_counter,\n        'conditionsKnown': len(PHARMACOPOEIA),\n        'medicationsInGrimoire': sum(len(meds) for meds in MEDICATION_GRIMOIRE.values()),",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "get_pharmacopoeia",
+        "kind": 2,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "def get_pharmacopoeia():\n    \"\"\"📜 Reveal the ancient pharmacopoeia\"\"\"\n    return jsonify({\n        'pharmacopoeia': PHARMACOPOEIA,\n        'treatmentScrolls': TREATMENT_SCROLLS,\n        'medicationGrimoire': MEDICATION_GRIMOIRE,\n        'totalConditions': len(PHARMACOPOEIA),\n        'oracleName': app.config['ORACLE_NAME']\n    })\ndef open_browser():",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "open_browser",
+        "kind": 2,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "def open_browser():\n    \"\"\"Open the sacred portal after a brief meditation\"\"\"\n    time.sleep(2)\n    webbrowser.open('http://localhost:5000')\n    print(f\"\\n{EMOJIS['eye']} The sacred portal has been opened in your viewing crystal\")\ndef print_activation_ritual():\n    \"\"\"Print the mystical activation sequence\"\"\"\n    print(\"\"\"\n╔═══════════════════════════════════════════════════════════════════╗\n║                                                                   ║",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "print_activation_ritual",
+        "kind": 2,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "def print_activation_ritual():\n    \"\"\"Print the mystical activation sequence\"\"\"\n    print(\"\"\"\n╔═══════════════════════════════════════════════════════════════════╗\n║                                                                   ║\n║         🧪 PHARMA-SAGE ALCHEMICAL ORACLE ACTIVATED 🧪           ║\n║                                                                   ║\n║     The ancient wisdom of pharmaceutical alchemy awakens...      ║\n║                                                                   ║\n╚═══════════════════════════════════════════════════════════════════╝",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "app = Flask(__name__)\nCORS(app)\n# 🔮 Oracle Configuration\napp.config['ORACLE_NAME'] = 'PHARMA-SAGE'\napp.config['ORACLE_VERSION'] = '2.0.0'\napp.config['AWAKENING_TIME'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')\n# 🎨 Mystical Constants\nEMOJIS = {\n    'crystal': '💎', 'star': '⭐', 'heart': '💚', 'brain': '🧠',\n    'shield': '🛡️', 'scroll': '📜', 'potion': '🧪', 'caduceus': '⚕️',",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "app.config['ORACLE_NAME']",
+        "kind": 5,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "app.config['ORACLE_NAME'] = 'PHARMA-SAGE'\napp.config['ORACLE_VERSION'] = '2.0.0'\napp.config['AWAKENING_TIME'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')\n# 🎨 Mystical Constants\nEMOJIS = {\n    'crystal': '💎', 'star': '⭐', 'heart': '💚', 'brain': '🧠',\n    'shield': '🛡️', 'scroll': '📜', 'potion': '🧪', 'caduceus': '⚕️',\n    'eye': '🔮', 'warning': '⚠️', 'crown': '👑', 'phoenix': '🦅',\n    'lotus': '🪷', 'moon': '🌙', 'sun': '☀️', 'balance': '⚖️',\n    'herb': '🌿', 'mortar': '🧫', 'elixir': '🧪', 'book': '📚',",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "app.config['ORACLE_VERSION']",
+        "kind": 5,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "app.config['ORACLE_VERSION'] = '2.0.0'\napp.config['AWAKENING_TIME'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')\n# 🎨 Mystical Constants\nEMOJIS = {\n    'crystal': '💎', 'star': '⭐', 'heart': '💚', 'brain': '🧠',\n    'shield': '🛡️', 'scroll': '📜', 'potion': '🧪', 'caduceus': '⚕️',\n    'eye': '🔮', 'warning': '⚠️', 'crown': '👑', 'phoenix': '🦅',\n    'lotus': '🪷', 'moon': '🌙', 'sun': '☀️', 'balance': '⚖️',\n    'herb': '🌿', 'mortar': '🧫', 'elixir': '🧪', 'book': '📚',\n    'alembic': '⚗️', 'scales': '⚖️', 'flame': '🔥', 'water': '💧',",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "app.config['AWAKENING_TIME']",
+        "kind": 5,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "app.config['AWAKENING_TIME'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')\n# 🎨 Mystical Constants\nEMOJIS = {\n    'crystal': '💎', 'star': '⭐', 'heart': '💚', 'brain': '🧠',\n    'shield': '🛡️', 'scroll': '📜', 'potion': '🧪', 'caduceus': '⚕️',\n    'eye': '🔮', 'warning': '⚠️', 'crown': '👑', 'phoenix': '🦅',\n    'lotus': '🪷', 'moon': '🌙', 'sun': '☀️', 'balance': '⚖️',\n    'herb': '🌿', 'mortar': '🧫', 'elixir': '🧪', 'book': '📚',\n    'alembic': '⚗️', 'scales': '⚖️', 'flame': '🔥', 'water': '💧',\n}",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "EMOJIS",
+        "kind": 5,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "EMOJIS = {\n    'crystal': '💎', 'star': '⭐', 'heart': '💚', 'brain': '🧠',\n    'shield': '🛡️', 'scroll': '📜', 'potion': '🧪', 'caduceus': '⚕️',\n    'eye': '🔮', 'warning': '⚠️', 'crown': '👑', 'phoenix': '🦅',\n    'lotus': '🪷', 'moon': '🌙', 'sun': '☀️', 'balance': '⚖️',\n    'herb': '🌿', 'mortar': '🧫', 'elixir': '🧪', 'book': '📚',\n    'alembic': '⚗️', 'scales': '⚖️', 'flame': '🔥', 'water': '💧',\n}\n# 🧪 The Ancient Pharmacopoeia\nPHARMACOPOEIA = {",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "PHARMACOPOEIA",
+        "kind": 5,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "PHARMACOPOEIA = {\n    'Depression': {\n        'ancient_name': 'Melancholia Obscura',\n        'realm': 'Mind & Spirit',\n        'element': 'Water ⊗ Earth',\n        'healing_crystal': 'Amethyst',\n        'healing_herb': 'St. John\\'s Wort',\n        'mantra': 'Through darkness, I find my light',\n        'alchemical_color': 'purple-500',\n    },",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "TREATMENT_SCROLLS",
+        "kind": 5,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "TREATMENT_SCROLLS = {\n    'Depression': [\n        '🌙 Administer SSRIs or SNRIs as primary elixirs',\n        '🔮 Monitor the tides of mood and side effects',\n        '📜 Schedule sacred council every 4-6 weeks',\n        '🌿 Recommend the talking cure (CBT)',\n        '☀️ Prescribe daily movement and light exposure'\n    ],\n    'High Blood Pressure': [\n        '💚 Brew ACE inhibitors or calcium channel blockers',",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "MEDICATION_GRIMOIRE",
+        "kind": 5,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "MEDICATION_GRIMOIRE = {\n    'Depression': [\n        {'name': 'Sertraline (Zoloft)', 'dosage': '50-200mg daily', 'type': 'SSRI', 'essence': '🌸 Serenity Bloom'},\n        {'name': 'Fluoxetine (Prozac)', 'dosage': '20-60mg daily', 'type': 'SSRI', 'essence': '🌙 Lunar Calm'},\n        {'name': 'Venlafaxine (Effexor XR)', 'dosage': '75-225mg daily', 'type': 'SNRI', 'essence': '☀️ Solar Radiance'},\n        {'name': 'Bupropion (Wellbutrin)', 'dosage': '150-300mg daily', 'type': 'NDRI', 'essence': '🦅 Phoenix Rising'}\n    ],\n    'High Blood Pressure': [\n        {'name': 'Lisinopril (Zestril)', 'dosage': '10-40mg daily', 'type': 'ACE Inhibitor', 'essence': '💚 Heart\\'s Ease'},\n        {'name': 'Amlodipine (Norvasc)', 'dosage': '5-10mg daily', 'type': 'CCB', 'essence': '🌊 Flow Harmonizer'},",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "pharma_oracle",
+        "kind": 5,
+        "importPath": "start_interface",
+        "description": "start_interface",
+        "peekOfCode": "pharma_oracle = PharmaceuticalOracle()\n# Load the HTML interface\ntry:\n    with open('smart_drug_interface_enhanced.html', 'r', encoding='utf-8') as f:\n        interface_html = f.read()\nexcept FileNotFoundError:\n    # Fallback mystical interface\n    interface_html = \"\"\"\n    <!DOCTYPE html>\n    <html>",
+        "detail": "start_interface",
+        "documentation": {}
+    },
+    {
+        "label": "OracleVision",
+        "kind": 6,
+        "importPath": "symptom_api",
+        "description": "symptom_api",
+        "peekOfCode": "class OracleVision:\n    \"\"\"A sacred insight from the healing oracle\"\"\"\n    disease: str\n    confidence: float\n    matching_symptoms: List[str]\n    ancient_wisdom: Dict\n    vision_id: str\n    timestamp: str = field(default_factory=lambda: datetime.now().isoformat())\n    def to_mystical_response(self) -> Dict:\n        \"\"\"Transform this vision into a sacred API response\"\"\"",
+        "detail": "symptom_api",
+        "documentation": {}
+    },
+    {
+        "label": "MysticalSymptomDecoder",
+        "kind": 6,
+        "importPath": "symptom_api",
+        "description": "symptom_api",
+        "peekOfCode": "class MysticalSymptomDecoder:\n    \"\"\"Deciphers the language of bodily symptoms\"\"\"\n    def __init__(self):\n        self.codex = CODEX_MALADIAE\n        self._cache = {}\n    def extract_symptoms_from_text(self, text: str) -> List[str]:\n        \"\"\"Extract symptoms like gathering herbs in a mystical garden\"\"\"\n        if not text:\n            return []\n        text_hash = hashlib.md5(text.lower().encode()).hexdigest()",
+        "detail": "symptom_api",
+        "documentation": {}
+    },
+    {
+        "label": "generate_mystical_message",
+        "kind": 2,
+        "importPath": "symptom_api",
+        "description": "symptom_api",
+        "peekOfCode": "def generate_mystical_message(disease: str, confidence: float) -> str:\n    \"\"\"Generate oracle guidance based on diagnosis\"\"\"\n    messages = {\n        'Depression': f\"{EMOJIS['moon']} The shadows reveal inner turmoil. The lotus blooms even in muddy waters.\",\n        'High Blood Pressure': f\"{EMOJIS['heart']} The rivers of life flow with great force. Find calm within the storm.\",\n        'Type 2 Diabetes': f\"{EMOJIS['herb']} The sweetness of life seeks equilibrium. Nature provides the keys to harmony.\"\n    }\n    msg = messages.get(disease, f\"{EMOJIS['crystal']} The oracle sees your path to healing.\")\n    if confidence > 80: msg += \" The signs are clear and strong.\"\n    elif confidence > 50: msg += \" The patterns are emerging.\"",
+        "detail": "symptom_api",
+        "documentation": {}
+    },
+    {
+        "label": "home",
+        "kind": 2,
+        "importPath": "symptom_api",
+        "description": "symptom_api",
+        "peekOfCode": "def home():\n    \"\"\"The Oracle's Sacred Interface\"\"\"\n    try:\n        with open('symptom_based_interface.html', 'r', encoding='utf-8') as f:\n            return f.read()\n    except FileNotFoundError:\n        return render_template_string('''\n        <!DOCTYPE html><html><head><title>{{ config.ORACLE_NAME }} - The Healing Oracle</title>\n        <style>body{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);color:#e0e0e0;font-family:'Segoe UI',sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:center;margin:0;padding:20px}\n        .oracle-container{background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border-radius:20px;padding:40px;max-width:600px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.3)}",
+        "detail": "symptom_api",
+        "documentation": {}
+    },
+    {
+        "label": "predict",
+        "kind": 2,
+        "importPath": "symptom_api",
+        "description": "symptom_api",
+        "peekOfCode": "def predict():\n    \"\"\"🔮 Channel a diagnosis from the mystical ether\"\"\"\n    try:\n        data = request.json\n        text = data.get('customSymptoms', '')\n        if not text:\n            return jsonify({'error': 'The oracle cannot divine without hearing your symptoms'}), 400\n        symptoms = oracle.extract_symptoms_from_text(text)\n        if not symptoms:\n            return jsonify({'error': 'The oracle cannot recognize these symptoms. Please be more specific.'}), 400",
+        "detail": "symptom_api",
+        "documentation": {}
+    },
+    {
+        "label": "get_symptoms",
+        "kind": 2,
+        "importPath": "symptom_api",
+        "description": "symptom_api",
+        "peekOfCode": "def get_symptoms():\n    \"\"\"📜 Reveal the sacred lexicon of all known symptoms\"\"\"\n    all_symptoms = sorted(list(set(s for data in CODEX_MALADIAE.values() for s in data['symptoms'])))\n    return jsonify({'symptoms': all_symptoms, 'diseases': list(CODEX_MALADIAE.keys()), 'oracleMessage': f'The oracle recognizes {len(all_symptoms)} mystical signs'})\n@app.route('/api/diseases', methods=['GET'])\ndef get_diseases():\n    \"\"\"🏥 Unlock the complete Codex Maladiae\"\"\"\n    return jsonify({'codexMaladiae': CODEX_MALADIAE, 'oracleVersion': app.config['ORACLE_VERSION'], 'totalDiseases': len(CODEX_MALADIAE)})\n@app.route('/api/health')\ndef health():",
+        "detail": "symptom_api",
+        "documentation": {}
+    },
+    {
+        "label": "get_diseases",
+        "kind": 2,
+        "importPath": "symptom_api",
+        "description": "symptom_api",
+        "peekOfCode": "def get_diseases():\n    \"\"\"🏥 Unlock the complete Codex Maladiae\"\"\"\n    return jsonify({'codexMaladiae': CODEX_MALADIAE, 'oracleVersion': app.config['ORACLE_VERSION'], 'totalDiseases': len(CODEX_MALADIAE)})\n@app.route('/api/health')\ndef health():\n    \"\"\"💚 Check the Oracle's vital signs\"\"\"\n    return jsonify({'status': 'The oracle pulses with life', 'oracleType': 'symptom-based-healing-oracle', 'diseasesCovered': len(CODEX_MALADIAE), 'version': app.config['ORACLE_VERSION'], 'oracleName': app.config['ORACLE_NAME']})\nif __name__ == '__main__':\n    print(\"\"\"\n╔═══════════════════════════════════════════════════════════════════╗",
+        "detail": "symptom_api",
+        "documentation": {}
+    },
+    {
+        "label": "health",
+        "kind": 2,
+        "importPath": "symptom_api",
+        "description": "symptom_api",
+        "peekOfCode": "def health():\n    \"\"\"💚 Check the Oracle's vital signs\"\"\"\n    return jsonify({'status': 'The oracle pulses with life', 'oracleType': 'symptom-based-healing-oracle', 'diseasesCovered': len(CODEX_MALADIAE), 'version': app.config['ORACLE_VERSION'], 'oracleName': app.config['ORACLE_NAME']})\nif __name__ == '__main__':\n    print(\"\"\"\n╔═══════════════════════════════════════════════════════════════════╗\n║              🔮 MEDICI-AI HEALING ORACLE ACTIVATED 🔮            ║\n║         The ancient wisdom awakens to serve the seekers           ║\n╚═══════════════════════════════════════════════════════════════════╝\n    \"\"\")",
+        "detail": "symptom_api",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "symptom_api",
+        "description": "symptom_api",
+        "peekOfCode": "app = Flask(__name__)\nCORS(app)\napp.config['ORACLE_NAME'] = 'MEDICI-AI'\napp.config['ORACLE_VERSION'] = '2.0.0'\n# 🎨 Mystical Constants\nEMOJIS = {\n    'herb': '🌿', 'crystal': '💎', 'star': '⭐', 'heart': '💚',\n    'brain': '🧠', 'shield': '🛡️', 'scroll': '📜', 'potion': '🧪',\n    'caduceus': '⚕️', 'eye': '🔮', 'warning': '⚠️', 'crown': '👑',\n    'phoenix': '🦅', 'lotus': '🪷', 'moon': '🌙', 'sun': '☀️', 'balance': '⚖️',",
+        "detail": "symptom_api",
+        "documentation": {}
+    },
+    {
+        "label": "app.config['ORACLE_NAME']",
+        "kind": 5,
+        "importPath": "symptom_api",
+        "description": "symptom_api",
+        "peekOfCode": "app.config['ORACLE_NAME'] = 'MEDICI-AI'\napp.config['ORACLE_VERSION'] = '2.0.0'\n# 🎨 Mystical Constants\nEMOJIS = {\n    'herb': '🌿', 'crystal': '💎', 'star': '⭐', 'heart': '💚',\n    'brain': '🧠', 'shield': '🛡️', 'scroll': '📜', 'potion': '🧪',\n    'caduceus': '⚕️', 'eye': '🔮', 'warning': '⚠️', 'crown': '👑',\n    'phoenix': '🦅', 'lotus': '🪷', 'moon': '🌙', 'sun': '☀️', 'balance': '⚖️',\n}\n# 🏥 The Ancient Codex of Maladies",
+        "detail": "symptom_api",
+        "documentation": {}
+    },
+    {
+        "label": "app.config['ORACLE_VERSION']",
+        "kind": 5,
+        "importPath": "symptom_api",
+        "description": "symptom_api",
+        "peekOfCode": "app.config['ORACLE_VERSION'] = '2.0.0'\n# 🎨 Mystical Constants\nEMOJIS = {\n    'herb': '🌿', 'crystal': '💎', 'star': '⭐', 'heart': '💚',\n    'brain': '🧠', 'shield': '🛡️', 'scroll': '📜', 'potion': '🧪',\n    'caduceus': '⚕️', 'eye': '🔮', 'warning': '⚠️', 'crown': '👑',\n    'phoenix': '🦅', 'lotus': '🪷', 'moon': '🌙', 'sun': '☀️', 'balance': '⚖️',\n}\n# 🏥 The Ancient Codex of Maladies\n# Each entry is a carefully preserved scroll of healing wisdom",
+        "detail": "symptom_api",
+        "documentation": {}
+    },
+    {
+        "label": "EMOJIS",
+        "kind": 5,
+        "importPath": "symptom_api",
+        "description": "symptom_api",
+        "peekOfCode": "EMOJIS = {\n    'herb': '🌿', 'crystal': '💎', 'star': '⭐', 'heart': '💚',\n    'brain': '🧠', 'shield': '🛡️', 'scroll': '📜', 'potion': '🧪',\n    'caduceus': '⚕️', 'eye': '🔮', 'warning': '⚠️', 'crown': '👑',\n    'phoenix': '🦅', 'lotus': '🪷', 'moon': '🌙', 'sun': '☀️', 'balance': '⚖️',\n}\n# 🏥 The Ancient Codex of Maladies\n# Each entry is a carefully preserved scroll of healing wisdom\nCODEX_MALADIAE = {\n    'Depression': {",
+        "detail": "symptom_api",
+        "documentation": {}
+    },
+    {
+        "label": "CODEX_MALADIAE",
+        "kind": 5,
+        "importPath": "symptom_api",
+        "description": "symptom_api",
+        "peekOfCode": "CODEX_MALADIAE = {\n    'Depression': {\n        'realm': 'Mind & Spirit',\n        'ancient_name': 'Melancholia Obscura',\n        'humors_affected': ['Black Bile', 'Phlegm'],\n        'elemental_imbalance': 'Earth ⊗ Water',\n        'healing_crystal': 'Amethyst',\n        'healing_herb': 'St. John\\'s Wort',\n        'mantra': 'Through darkness, I find my light',\n        'symptoms': [",
+        "detail": "symptom_api",
+        "documentation": {}
+    },
+    {
+        "label": "oracle",
+        "kind": 5,
+        "importPath": "symptom_api",
+        "description": "symptom_api",
+        "peekOfCode": "oracle = MysticalSymptomDecoder()\n# 🌐 Sacred Routes\n@app.route('/')\ndef home():\n    \"\"\"The Oracle's Sacred Interface\"\"\"\n    try:\n        with open('symptom_based_interface.html', 'r', encoding='utf-8') as f:\n            return f.read()\n    except FileNotFoundError:\n        return render_template_string('''",
+        "detail": "symptom_api",
+        "documentation": {}
+    },
+    {
+        "label": "OracleVision",
+        "kind": 6,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "class OracleVision:\n    \"\"\"A mystical vision received from the healing oracle\"\"\"\n    disease: str\n    confidence: float\n    matching_symptoms: List[str]\n    ancient_wisdom: Dict\n    vision_id: str\n    timestamp: str = field(default_factory=lambda: datetime.now().isoformat())\n    def to_mystical_response(self) -> Dict:\n        \"\"\"Transform the vision into a sacred response\"\"\"",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    },
+    {
+        "label": "MysticalSymptomDecoder",
+        "kind": 6,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "class MysticalSymptomDecoder:\n    \"\"\"Deciphers the mystical language of bodily symptoms\"\"\"\n    def __init__(self):\n        self.codex = CODEX_MALADIAE\n        self._symptom_cache = {}\n    def extract_symptoms_from_text(self, text: str) -> List[str]:\n        \"\"\"Extract symptoms like finding herbs in a mystical garden\"\"\"\n        if not text:\n            return []\n        # Create a unique hash for caching",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    },
+    {
+        "label": "home",
+        "kind": 2,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "def home():\n    \"\"\"The Oracle's Sacred Interface - Gateway to Healing Wisdom\"\"\"\n    try:\n        with open('symptom_based_interface.html', 'r', encoding='utf-8') as f:\n            return f.read()\n    except FileNotFoundError:\n        # If the HTML file doesn't exist, serve a built-in mystical interface\n        return render_template_string('''\n        <!DOCTYPE html>\n        <html>",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    },
+    {
+        "label": "predict",
+        "kind": 2,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "def predict():\n    \"\"\" Channel a diagnosis from the mystical ether\"\"\"\n    try:\n        # Receive the seeker's query\n        data = request.json\n        custom_symptoms = data.get('customSymptoms', '')\n        age_group = data.get('ageGroup', '')\n        duration = data.get('duration', '')\n        if not custom_symptoms:\n            return jsonify({",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    },
+    {
+        "label": "get_symptoms",
+        "kind": 2,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "def get_symptoms():\n    \"\"\"📜 Reveal the sacred lexicon of all known symptoms\"\"\"\n    all_symptoms = []\n    for disease, data in CODEX_MALADIAE.items():\n        all_symptoms.extend(data['symptoms'])\n    return jsonify({\n        'symptoms': sorted(list(set(all_symptoms))),\n        'diseases': list(CODEX_MALADIAE.keys()),\n        'oracleMessage': f'The oracle recognizes {len(set(all_symptoms))} mystical signs',\n        'realms': list(set(data['realm'] for data in CODEX_MALADIAE.values())),",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    },
+    {
+        "label": "get_diseases",
+        "kind": 2,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "def get_diseases():\n    \"\"\"🏥 Unlock the complete Codex Maladiae\"\"\"\n    # Return the full codex with mystical metadata\n    full_codex = {}\n    for disease, data in CODEX_MALADIAE.items():\n        full_codex[disease] = {\n            **data,\n            'symptomCount': len(data['symptoms']),\n            'treatmentCount': len(data['treatments']),\n            'medicationCount': len(data['medications']),",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    },
+    {
+        "label": "health",
+        "kind": 2,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "def health():\n    \"\"\"💚 Check the Oracle's vital signs\"\"\"\n    return jsonify({\n        'status': 'The oracle pulses with life',\n        'oracleType': 'symptom-based-healing-oracle',\n        'diseasesCovered': len(CODEX_MALADIAE),\n        'version': app.config['ORACLE_VERSION'],\n        'wisdomAge': app.config['ANCIENT_WISDOM_DATE'],\n        'mysticalEnergy': 'FULL',\n        'oracleName': app.config['ORACLE_NAME'],",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    },
+    {
+        "label": "generate_mystical_message",
+        "kind": 2,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "def generate_mystical_message(disease: str, confidence: float) -> str:\n    \"\"\"Generate a mystical message based on the diagnosis\"\"\"\n    messages = {\n        'Depression': [\n            f\"{EMOJIS['moon']} The shadows whisper of inner turmoil. \"\n            f\"The lotus blooms even in muddy waters.\",\n            f\"{EMOJIS['phoenix']} Your spirit carries a heavy burden, \"\n            f\"but even the darkest night gives way to dawn.\"\n        ],\n        'High Blood Pressure': [",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "app = Flask(__name__)\nCORS(app)\n# 🎨 Mystical Configuration\napp.config['ORACLE_NAME'] = 'MEDICI-AI'\napp.config['ORACLE_VERSION'] = '2.0.0'\napp.config['ANCIENT_WISDOM_DATE'] = datetime.now().strftime('%Y-%m-%d')\n# 🔮 Mystical Constants\nEMOJIS = {\n    'herb': '🌿',\n    'crystal': '💎',",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    },
+    {
+        "label": "app.config['ORACLE_NAME']",
+        "kind": 5,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "app.config['ORACLE_NAME'] = 'MEDICI-AI'\napp.config['ORACLE_VERSION'] = '2.0.0'\napp.config['ANCIENT_WISDOM_DATE'] = datetime.now().strftime('%Y-%m-%d')\n# 🔮 Mystical Constants\nEMOJIS = {\n    'herb': '🌿',\n    'crystal': '💎',\n    'star': '⭐',\n    'heart': '💚',\n    'brain': '🧠',",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    },
+    {
+        "label": "app.config['ORACLE_VERSION']",
+        "kind": 5,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "app.config['ORACLE_VERSION'] = '2.0.0'\napp.config['ANCIENT_WISDOM_DATE'] = datetime.now().strftime('%Y-%m-%d')\n# 🔮 Mystical Constants\nEMOJIS = {\n    'herb': '🌿',\n    'crystal': '💎',\n    'star': '⭐',\n    'heart': '💚',\n    'brain': '🧠',\n    'shield': '🛡️',",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    },
+    {
+        "label": "app.config['ANCIENT_WISDOM_DATE']",
+        "kind": 5,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "app.config['ANCIENT_WISDOM_DATE'] = datetime.now().strftime('%Y-%m-%d')\n# 🔮 Mystical Constants\nEMOJIS = {\n    'herb': '🌿',\n    'crystal': '💎',\n    'star': '⭐',\n    'heart': '💚',\n    'brain': '🧠',\n    'shield': '🛡️',\n    'scroll': '📜',",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    },
+    {
+        "label": "EMOJIS",
+        "kind": 5,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "EMOJIS = {\n    'herb': '🌿',\n    'crystal': '💎',\n    'star': '⭐',\n    'heart': '💚',\n    'brain': '🧠',\n    'shield': '🛡️',\n    'scroll': '📜',\n    'potion': '🧪',\n    'caduceus': '⚕️',",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    },
+    {
+        "label": "CODEX_MALADIAE",
+        "kind": 5,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "CODEX_MALADIAE = {\n    'Depression': {\n        'realm': 'Mind & Spirit',\n        'ancient_name': 'Melancholia Obscura',\n        'humors_affected': ['Black Bile', 'Phlegm'],\n        'elemental_imbalance': 'Earth ⊗ Water',\n        'symptoms': [\n            'fatigue', 'sleep problems', 'anxiety', 'depression', 'loss of appetite',\n            'sadness', 'hopelessness', 'loss of interest', 'concentration problems',\n            'weight changes', 'irritability', 'guilt', 'worthlessness'",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    },
+    {
+        "label": "oracle_decoder",
+        "kind": 5,
+        "importPath": "symptom_api_fixed",
+        "description": "symptom_api_fixed",
+        "peekOfCode": "oracle_decoder = MysticalSymptomDecoder()\n# 🌐 Sacred Routes of the Healing Oracle\n@app.route('/')\ndef home():\n    \"\"\"The Oracle's Sacred Interface - Gateway to Healing Wisdom\"\"\"\n    try:\n        with open('symptom_based_interface.html', 'r', encoding='utf-8') as f:\n            return f.read()\n    except FileNotFoundError:\n        # If the HTML file doesn't exist, serve a built-in mystical interface",
+        "detail": "symptom_api_fixed",
+        "documentation": {}
+    }
+]

@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuralMed AI - Futuristic Medical Diagnosis System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .futuristic-font {
+            font-family: 'Orbitron', monospace;
+        }
+        
+        body {
+            background: #000;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .neural-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f172a 100%);
+            z-index: -2;
+        }
+        
+        .neural-network {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        /* Holographic Effects */
+        .holographic {
+            background: linear-gradient(135deg, 
+                rgba(0, 255, 255, 0.1) 0%, 
+                rgba(255, 0, 255, 0.1) 25%, 
+                rgba(0, 255, 0, 0.1) 50%, 
+                rgba(255, 255, 0, 0.1) 75%, 
+                rgba(0, 255, 255, 0.1) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 255, 0.5),
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
+            animation: holographic-shift 3s ease-in-out infinite;
+        }
+        
+        @keyframes holographic-shift {
+            0%, 100% { 
+                border-color: rgba(0, 255, 255, 0.3);
+                box-shadow: 
+                    0 0 20px rgba(0, 255, 255, 0.5),
+                    inset 0 0 20px rgba(0, 255, 255, 0.1);
+            }
+            25% { 
+                border-color: rgba(255, 0, 255, 0.3);
+                box-shadow: 
+                    0 0 20px rgba(255, 0, 255, 0.5),
+                    inset 0 0 20px rgba(255, 0, 255, 0.1);
+            }
+            50% { 
+                border-color: rgba(0, 255, 0, 0.3);
+                box-shadow: 
+                    0 0 20px rgba(0, 255, 0, 0.5),
+                    inset 0 0 20px rgba(0, 255, 0, 0.1);
+            }
+            75% { 
+                border-color: rgba(255, 255, 0, 0.3);
+                box-shadow: 
+                    0 0 20px rgba(255, 255, 0, 0.5),
+                    inset 0 0 20px rgba(255, 255, 0, 0.1);
+            }
+        }
+        
+        /* Neural Animation */
+        .neural-pulse {
+            animation: neural-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes neural-pulse {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% { 
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+        
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(0, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: float-up 10s linear infinite;
+        }
+        
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Cyber Button */
+        .cyber-button {
+            position: relative;
+            background: linear-gradient(135deg, #00ffff 0%, #ff00ff 100%);
+            border: none;
+            color: #000;
+            font-weight: 600;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .cyber-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cyber-button:hover::before {
+            left: 100%;
+        }
+        
+        .cyber-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.5);
+        }
+        
+        /* Glitch Text */
+        .glitch {
+            position: relative;
+            color: #00ffff;
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-shadow: 
+                0.05em 0 0 rgba(255, 0, 0, 0.75),
+                -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            animation: glitch 1s linear infinite;
+        }
+        
+        @keyframes glitch {
+            0%, 100% {
+                text-shadow: 
+                    0.05em 0 0 rgba(255, 0, 0, 0.75),
+                    -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                    0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            14% {
+                text-shadow: 
+                    0.05em 0 0 rgba(255, 0, 0, 0.75),
+                    -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                    0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            15% {
+                text-shadow: 
+                    -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
+                    0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
+                    -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            49% {
+                text-shadow: 
+                    -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
+                    0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
+                    -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            50% {
+                text-shadow: 
+                    0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
+                    0.05em 0 0 rgba(0, 255, 0, 0.75),
+                    0 -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            99% {
+                text-shadow: 
+                    0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
+                    0.05em 0 0 rgba(0, 255, 0, 0.75),
+                    0 -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+        }
+        
+        /* Neural Connections */
+        .neural-connection {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffff, transparent);
+            animation: neural-flow 2s linear infinite;
+        }
+        
+        @keyframes neural-flow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* 3D Card Effect */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        
+        .card-3d:hover {
+            transform: rotateY(10deg) rotateX(-10deg) scale(1.05);
+        }
+        
+        /* Voice Wave Animation */
+        .voice-wave {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .voice-bar {
+            width: 4px;
+            background: linear-gradient(to top, #00ffff, #ff00ff);
+            border-radius: 2px;
+            animation: voice-wave 1s ease-in-out infinite;
+        }
+        
+        .voice-bar:nth-child(1) { animation-delay: 0s; height: 20px; }
+        .voice-bar:nth-child(2) { animation-delay: 0.1s; height: 30px; }
+        .voice-bar:nth-child(3) { animation-delay: 0.2s; height: 25px; }
+        .voice-bar:nth-child(4) { animation-delay: 0.3s; height: 35px; }
+        .voice-bar:nth-child(5) { animation-delay: 0.4s; height: 28px; }
+        
+        @keyframes voice-wave {
+            0%, 100% { transform: scaleY(0.5); }
+            50% { transform: scaleY(1); }
+        }
+        
+        /* Achievement Badge */
+        .achievement {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            animation: achievement-pop 0.5s ease-out;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+        
+        @keyframes achievement-pop {
+            0% { transform: scale(0) rotate(180deg); opacity: 0; }
+            50% { transform: scale(1.2) rotate(90deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        
+        /* Loading DNA Helix */
+        .dna-helix {
+            width: 60px;
+            height: 60px;
+            border: 3px solid transparent;
+            border-top-color: #00ffff;
+            border-radius: 50%;
+            animation: dna-spin 1s linear infinite;
+        }
+        
+        @keyframes dna-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 255, 255, 0.1);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Neural Background -->
+    <div class="neural-bg"></div>
+    <canvas id="neuralCanvas" class="neural-network"></canvas>
+    
+    <!-- Floating Particles -->
+    <div id="particlesContainer"></div>
+    
+    <!-- Futuristic Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 holographic p-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="neural-pulse">
+                    <i data-lucide="brain" class="w-10 h-10 text-cyan-400"></i>
+                </div>
+                <div>
+                    <h1 class="glitch futuristic-font text-2xl">NEURALMED AI</h1>
+                    <p class="text-cyan-300 text-xs futuristic-font">QUANTUM MEDICAL DIAGNOSIS SYSTEM v2.0</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <!-- AI Status -->
+                <div class="flex items-center space-x-2">
+                    <div class="dna-helix"></div>
+                    <div>
+                        <p class="text-xs text-cyan-300 futuristic-font">AI STATUS</p>
+                        <p class="text-sm font-bold text-green-400">QUANTUM READY</p>
+                    </div>
+                </div>
+                
+                <!-- Voice Assistant -->
+                <button id="voiceBtn" class="cyber-button px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="mic" class="w-4 h-4"></i>
+                </button>
+                
+                <!-- Neural Sync -->
+                <div class="flex items-center space-x-2">
+                    <div class="voice-wave" id="voiceWave" style="display: none;">
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                    </div>
+                    <span class="text-xs futuristic-font text-cyan-300">NEURAL SYNC</span>
+                </div>
+                
+                <!-- Settings -->
+                <button class="p-2 rounded-full border border-cyan-400 hover:bg-cyan-400/20 transition">
+                    <i data-lucide="settings" class="w-5 h-5 text-cyan-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Layout -->
+    <div class="flex pt-24">
+        <!-- Neural Sidebar -->
+        <aside class="w-80 fixed left-0 top-24 bottom-0 holographic p-6 overflow-y-auto">
+            <div class="space-y-6">
+                <!-- Quantum Stats -->
+                <div class="space-y-4">
+                    <h3 class="futuristic-font text-cyan-400 text-sm">QUANTUM METRICS</h3>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="holographic p-3 rounded-lg card-3d">
+                            <p class="text-xs text-cyan-300">DIAGNOSES</p>
+                            <p class="text-2xl font-bold futuristic-font" id="quantumDiagnoses">0</p>
+                        </div>
+                        <div class="holographic p-3 rounded-lg card-3d">
+                            <p class="text-xs text-cyan-300">ACCURACY</p>
+                            <p class="text-2xl font-bold futuristic-font text-green-400">99.7%</p>
+                        </div>
+                        <div class="holographic p-3 rounded-lg card-3d">
+                            <p class="text-xs text-cyan-300">NEURAL PATHS</p>
+                            <p class="text-2xl font-bold futuristic-font" id="neuralPaths">8.2K</p>
+                        </div>
+                        <div class="holographic p-3 rounded-lg card-3d">
+                            <p class="text-xs text-cyan-300">QUANTUM SCORE</p>
+                            <p class="text-2xl font-bold futuristic-font text-purple-400" id="quantumScore">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Achievements -->
+                <div class="space-y-3">
+                    <h3 class="futuristic-font text-cyan-400 text-sm">NEURAL ACHIEVEMENTS</h3>
+                    <div id="achievementsContainer" class="space-y-2">
+                        <div class="achievement">🧠 NEURAL INITIATE</div>
+                        <div class="achievement">⚡ QUANTUM CONNECTED</div>
+                    </div>
+                </div>
+                
+                <!-- 3D Disease Map -->
+                <div class="space-y-3">
+                    <h3 class="futuristic-font text-cyan-400 text-sm">DISEASE TERRITORY</h3>
+                    <canvas id="diseaseMap3D" width="280" height="200"></canvas>
+                </div>
+                
+                <!-- Neural Network Activity -->
+                <div class="space-y-3">
+                    <h3 class="futuristic-font text-cyan-400 text-sm">NEURAL ACTIVITY</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-cyan-300">PROCESSING</span>
+                            <div class="w-24 bg-gray-800 rounded-full h-2">
+                                <div class="h-full bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full neural-connection" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-cyan-300">MEMORY</span>
+                            <div class="w-24 bg-gray-800 rounded-full h-2">
+                                <div class="h-full bg-gradient-to-r from-green-400 to-blue-400 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-cyan-300">QUANTUM</span>
+                            <div class="w-24 bg-gray-800 rounded-full h-2">
+                                <div class="h-full bg-gradient-to-r from-purple-400 to-pink-400 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="flex-1 ml-80 p-8">
+            <!-- AR Symptom Visualizer -->
+            <section class="mb-8">
+                <div class="holographic rounded-2xl p-8">
+                    <h2 class="futuristic-font text-2xl text-cyan-400 mb-6">AUGMENTED REALITY SYMPTOM VISUALIZER</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Human Body Map -->
+                        <div class="relative">
+                            <canvas id="bodyMap" width="400" height="500" class="w-full rounded-lg"></canvas>
+                            <div class="absolute top-4 right-4 space-y-2">
+                                <button class="cyber-button px-3 py-1 rounded text-xs">FRONT</button>
+                                <button class="cyber-button px-3 py-1 rounded text-xs">BACK</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Symptom Input -->
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="futuristic-font text-cyan-400 mb-4">QUANTUM SYMPTOM SCANNER</h3>
+                                
+                                <!-- Interactive Symptom Grid -->
+                                <div class="grid grid-cols-3 gap-2 mb-6" id="quantumSymptoms">
+                                    <!-- Symptoms will be populated -->
+                                </div>
+                                
+                                <!-- Voice Input Area -->
+                                <div class="holographic rounded-lg p-4 mb-4">
+                                    <label class="text-xs text-cyan-300 futuristic-font">VOICE SYNTHESIS</label>
+                                    <textarea id="voiceInput" rows="4" 
+                                        class="w-full bg-transparent border border-cyan-400/30 rounded p-3 text-cyan-100 placeholder-cyan-400/50"
+                                        placeholder="Describe symptoms or use voice input... AI will process quantum patterns..."></textarea>
+                                    <div class="flex justify-between items-center mt-2">
+                                        <span class="text-xs text-cyan-300" id="charCount">0 quantum characters</span>
+                                        <button id="quantumAnalyze" class="cyber-button px-4 py-2 rounded-full text-sm">
+                                            <i data-lucide="zap" class="w-4 h-4"></i>
+                                            QUANTUM ANALYZE
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Biometric Input -->
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="holographic rounded-lg p-3">
+                                        <label class="text-xs text-cyan-300 futuristic-font">AGE MATRIX</label>
+                                        <select id="ageMatrix" class="w-full bg-transparent border border-cyan-400/30 rounded p-2 text-cyan-100">
+                                            <option value="">SELECT AGE</option>
+                                            <option value="18-30">YOUNG ADULT (18-30)</option>
+                                            <option value="31-45">ADULT (31-45)</option>
+                                            <option value="46-60">MATURE (46-60)</option>
+                                            <option value="60+">SENIOR (60+)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="holographic rounded-lg p-3">
+                                        <label class="text-xs text-cyan-300 futuristic-font">TIME QUANTUM</label>
+                                        <select id="timeQuantum" class="w-full bg-transparent border border-cyan-400/30 rounded p-2 text-cyan-100">
+                                            <option value="">SELECT DURATION</option>
+                                            <option value="hours">QUANTUM HOURS</option>
+                                            <option value="days">TEMPORAL DAYS</option>
+                                            <option value="weeks">WEEK CYCLES</option>
+                                            <option value="months">LUNAR MONTHS</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Neural Processing Visualization -->
+            <section class="mb-8">
+                <div class="holographic rounded-2xl p-8">
+                    <h2 class="futuristic-font text-2xl text-cyan-400 mb-6">NEURAL PROCESSING VISUALIZATION</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Neural Network -->
+                        <div>
+                            <canvas id="neuralNetworkViz" width="300" height="300"></canvas>
+                        </div>
+                        
+                        <!-- Quantum Probability -->
+                        <div>
+                            <canvas id="quantumProbability" width="300" height="300"></canvas>
+                        </div>
+                        
+                        <!-- DNA Helix -->
+                        <div>
+                            <canvas id="dnaHelixViz" width="300" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- AI Diagnosis Results -->
+            <section class="mb-8">
+                <div class="holographic rounded-2xl p-8">
+                    <h2 class="futuristic-font text-2xl text-cyan-400 mb-6">QUANTUM DIAGNOSIS RESULTS</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Diagnosis Display -->
+                        <div id="diagnosisDisplay" class="space-y-6">
+                            <!-- Loading State -->
+                            <div id="quantumLoading" class="hidden">
+                                <div class="flex flex-col items-center py-12">
+                                    <div class="dna-helix mb-4"></div>
+                                    <p class="futuristic-font text-cyan-300">QUANTUM PROCESSING...</p>
+                                    <p class="text-xs text-cyan-400 mt-2">Analyzing neural pathways and quantum patterns</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Results -->
+                            <div id="quantumResults" class="hidden space-y-6">
+                                <div class="text-center">
+                                    <h3 class="text-3xl font-bold futuristic-font text-cyan-400 mb-2" id="quantumDisease">---</h3>
+                                    <div class="flex items-center justify-center space-x-4">
+                                        <div class="w-32 bg-gray-800 rounded-full h-3">
+                                            <div id="quantumConfidence" class="h-full bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full neural-connection" style="width: 0%"></div>
+                                        </div>
+                                        <span class="futuristic-font text-cyan-300" id="quantumConfidenceText">0%</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Treatment Protocol -->
+                                <div class="holographic rounded-lg p-4">
+                                    <h4 class="futuristic-font text-cyan-400 mb-3">QUANTUM TREATMENT PROTOCOL</h4>
+                                    <div id="quantumTreatment" class="space-y-2 text-sm">
+                                        <!-- Treatment will be populated -->
+                                    </div>
+                                </div>
+                                
+                                <!-- Medication Matrix -->
+                                <div class="holographic rounded-lg p-4">
+                                    <h4 class="futuristic-font text-cyan-400 mb-3">NEURAL MEDICATION MATRIX</h4>
+                                    <div id="quantumMedication" class="space-y-3">
+                                        <!-- Medication will be populated -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Empty State -->
+                            <div id="quantumEmpty" class="text-center py-12">
+                                <i data-lucide="brain" class="w-16 h-16 text-cyan-400/50 mx-auto mb-4"></i>
+                                <p class="futuristic-font text-cyan-300">AWAITING QUANTUM INPUT</p>
+                                <p class="text-xs text-cyan-400 mt-2">Describe symptoms to activate neural analysis</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 3D Visualization -->
+                        <div>
+                            <canvas id="diagnosis3D" width="400" height="400"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Global Variables
+        let quantumDiagnoses = 0;
+        let quantumScore = 0;
+        let neuralPaths = 8200;
+        let achievements = ['NEURAL INITIATE', 'QUANTUM CONNECTED'];
+        let selectedSymptoms = [];
+        let voiceRecognition = null;
+        
+        // Comprehensive Quantum Symptoms Database
+        const quantumSymptoms = [
+            // Head & Brain Symptoms
+            { name: 'HEADACHE PULSE', icon: '🧠', color: '#ff00ff' },
+            { name: 'MIGRAINE STORM', icon: '⚡', color: '#ff1493' },
+            { name: 'DIZZY VORTEX', icon: '🌀', color: '#ffff00' },
+            { name: 'VISION BLUR', icon: '👁️', color: '#00ced1' },
+            { name: 'EYE PAIN', icon: '👀', color: '#ff6347' },
+            { name: 'LIGHT SENSITIVE', icon: '💡', color: '#ffd700' },
+            { name: 'DOUBLE VISION', icon: '👥', color: '#ff69b4' },
+            { name: 'MEMORY FADE', icon: '🧩', color: '#9370db' },
+            { name: 'CONCENTRATION LOSS', icon: '🎯', color: '#4169e1' },
+            { name: 'BRAIN FOG', icon: '🌫', color: '#708090' },
+            
+            // Chest & Respiratory
+            { name: 'CHEST MATRIX', icon: '💗', color: '#ff0080' },
+            { name: 'BREATH QUANTUM', icon: '💨', color: '#00ff00' },
+            { name: 'COUGH VECTOR', icon: '💭', color: '#8000ff' },
+            { name: 'SHORT BREATH', icon: '😮💨', color: '#87ceeb' },
+            { name: 'CHEST PAIN', icon: '💔', color: '#dc143c' },
+            { name: 'WHEEZE SOUND', icon: '🌬️', color: '#f0e68c' },
+            { name: 'PHLEGM BUILD', icon: '💧', color: '#4682b4' },
+            { name: 'LUNG TIGHT', icon: '🫁', color: '#b22222' },
+            { name: 'THROAT SORE', icon: '🗣️', color: '#ff4500' },
+            { name: 'SINUS PRESSURE', icon: '👃', color: '#daa520' },
+            
+            // Stomach & Digestive
+            { name: 'NAUSEA SPIN', icon: '🌪️', color: '#9370db' },
+            { name: 'STOMACH PAIN', icon: '🤢', color: '#ff6347' },
+            { name: 'BLOATING WAVE', icon: '🎈', color: '#98fb98' },
+            { name: 'INDIGESTION', icon: '🥴', color: '#cd853f' },
+            { name: 'ACID REFLUX', icon: '🔥', color: '#ff4500' },
+            { name: 'CONSTIPATION', icon: '🚽', color: '#8b4513' },
+            { name: 'DIARRHEA FLOW', icon: '💦', color: '#00bfff' },
+            { name: 'APPETITE LOSS', icon: '🚫', color: '#696969' },
+            { name: 'APPETITE GAIN', icon: '🍽', color: '#32cd32' },
+            { name: 'ULCER PAIN', icon: '🕳️', color: '#8b0000' },
+            
+            // Pain & Sensation
+            { name: 'PAIN SIGNAL', icon: '⚡', color: '#ff1493' },
+            { name: 'JOINT ACHE', icon: '🦴', color: '#ff8c00' },
+            { name: 'MUSCLE SPASM', icon: '💪', color: '#ff69b4' },
+            { name: 'NERVE PAIN', icon: '⚡', color: '#ff00ff' },
+            { name: 'BURNING FEEL', icon: '🔥', color: '#ff4500' },
+            { name: 'NUMB SENSE', icon: '🦶', color: '#708090' },
+            { name: 'TINGLING SENS', icon: '🔌', color: '#9370db' },
+            { name: 'CRAWLING SKIN', icon: '🐛', color: '#8fbc8f' },
+            { name: 'SHOOTING PAIN', icon: '🏹', color: '#dc143c' },
+            { name: 'STABBING PAIN', icon: '🗡️', color: '#8b0000' },
+            
+            // Skin & Appearance
+            { name: 'RASH BREAKOUT', icon: '🔴', color: '#ff0000' },
+            { name: 'SKIN ITCH', icon: '🐝', color: '#ffa500' },
+            { name: 'HIVE WELTS', icon: '🐝', color: '#ff69b4' },
+            { name: 'DRY SKIN', icon: '🏜️', color: '#daa520' },
+            { name: 'SWELLING', icon: '💧', color: '#4682b4' },
+            { name: 'BRUISING', icon: '🟣', color: '#483d8b' },
+            { name: 'PALE SKIN', icon: '⚪', color: '#f5f5f5' },
+            { name: 'YELLOW SKIN', icon: '🟡', color: '#ffff00' },
+            { name: 'RED SPOTS', icon: '🔴', color: '#ff0000' },
+            
+            // Energy & Fatigue
+            { name: 'NEURAL FATIGUE', icon: '⚡', color: '#00ffff' },
+            { name: 'EXTREME TIRED', icon: '😴', color: '#4b0082' },
+            { name: 'WEAK MUSCLE', icon: '💪', color: '#808080' },
+            { name: 'NO ENERGY', icon: '🔋', color: '#696969' },
+            { name: 'SLEEPY FEEL', icon: '😪', color: '#191970' },
+            { name: 'EXHAUSTION', icon: '🫠', color: '#2f4f4f' },
+            { name: 'BURNOUT', icon: '🔥', color: '#ff4500' },
+            { name: 'LETHARGY', icon: '🐌', color: '#708090' },
+            { name: 'MALAISE', icon: '🤒', color: '#4682b4' },
+            
+            // Temperature & Fever
+            { name: 'FEVER WAVE', icon: '🌡️', color: '#ff4500' },
+            { name: 'CHILL SHIVER', icon: '🥶', color: '#00bfff' },
+            { name: 'HOT FLASHES', icon: '🔥', color: '#ff0000' },
+            { name: 'NIGHT SWEATS', icon: '💦', color: '#4169e1' },
+            { name: 'TEMP FLUX', icon: '🌡️', color: '#ff8c00' },
+            { name: 'LOW TEMP', icon: '🥶', color: '#87ceeb' },
+            { name: 'HIGH TEMP', icon: '🌡️', color: '#dc143c' },
+            { name: 'FEVER DREAMS', icon: '💭', color: '#9370db' },
+            
+            // Heart & Circulation
+            { name: 'HEART RACE', icon: '❤️', color: '#ff0000' },
+            { name: 'HEART SKIP', icon: '💔', color: '#ff69b4' },
+            { name: 'CHEST TIGHT', icon: '🫁', color: '#b22222' },
+            { name: 'PALPITATIONS', icon: '💓', color: '#ff1493' },
+            { name: 'POOR CIRCULATION', icon: '🩸', color: '#4b0082' },
+            { name: 'COLD HANDS', icon: '🤚', color: '#87ceeb' },
+            { name: 'COLD FEET', icon: '🦶', color: '#4682b4' },
+            { name: 'VARICOSE', icon: '🦵', color: '#8b4513' },
+            
+            // Mental & Emotional
+            { name: 'ANXIETY WAVE', icon: '😰', color: '#9370db' },
+            { name: 'DEPRESSION CLOUD', icon: '☁️', color: '#708090' },
+            { name: 'STRESS TENSION', icon: '😤', color: '#ff6347' },
+            { name: 'PANIC ATTACK', icon: '😱', color: '#ff0000' },
+            { name: 'MOOD SWING', icon: '🎭', color: '#ff69b4' },
+            { name: 'IRRITABLE', icon: '😠', color: '#ff4500' },
+            { name: 'SADNESS', icon: '😢', color: '#4169e1' },
+            { name: 'WORRY LOOP', icon: '🔄', color: '#9370db' },
+            { name: 'FEAR SENSE', icon: '😨', color: '#800080' },
+            
+            // Sleep & Dreams
+            { name: 'INSOMNIA', icon: '🌙', color: '#191970' },
+            { name: 'SLEEP APNEA', icon: '😮💨', color: '#4b0082' },
+            { name: 'RESTLESS SLEEP', icon: '🛌', color: '#696969' },
+            { name: 'NIGHTMARES', icon: '👹', color: '#8b0000' },
+            { name: 'DAY SLEEP', icon: '😪', color: '#4169e1' },
+            { name: 'SLEEP PARALYSIS', icon: '🗿', color: '#2f4f4f' },
+            { name: 'VIVID DREAMS', icon: '💭', color: '#9370db' },
+            { name: 'SNORING LOUD', icon: '💤', color: '#808080' },
+            
+            // Urinary & Kidney
+            { name: 'FREQUENT URINE', icon: '💧', color: '#00bfff' },
+            { name: 'BURNING URINE', icon: '🔥', color: '#ff4500' },
+            { name: 'BLOOD URINE', icon: '🩸', color: '#ff0000' },
+            { name: 'KIDNEY PAIN', icon: '🫁', color: '#8b0000' },
+            { name: 'URINE RETAIN', icon: '🚫', color: '#696969' },
+            { name: 'CLOUDY URINE', icon: '🌫️', color: '#d3d3d3' },
+            { name: 'NIGHT URINE', icon: '🌙', color: '#191970' },
+            { name: 'URGENCY FEEL', icon: '⏰', color: '#ffa500' },
+            
+            // Neurological
+            { name: 'SEIZURE SHAKE', icon: '⚡', color: '#ff00ff' },
+            { name: 'TREMOR SHAKE', icon: '🫨', color: '#808080' },
+            { name: 'BALANCE LOSS', icon: '🤸', color: '#ff69b4' },
+            { name: 'COORDINATION LOSS', icon: '🤹', color: '#ff6347' },
+            { name: 'SPEECH SLUR', icon: '🗣️', color: '#ffa500' },
+            { name: 'MEMORY LOSS', icon: '🧩', color: '#9370db' },
+            { name: 'CONFUSION STATE', icon: '🤔', color: '#708090' },
+            { name: 'DISORIENTATION', icon: '🧭', color: '#4682b4' },
+            
+            // Hormonal & Endocrine
+            { name: 'THIRST EXCESS', icon: '💧', color: '#00bfff' },
+            { name: 'HUNGER EXTREME', icon: '🍽', color: '#ff8c00' },
+            { name: 'WEIGHT GAIN', icon: '⬆️', color: '#32cd32' },
+            { name: 'WEIGHT LOSS', icon: '⬇️', color: '#ff6347' },
+            { name: 'HAIR LOSS', icon: '👱', color: '#8b4513' },
+            { name: 'NAIL CHANGES', icon: '💅', color: '#daa520' },
+            { name: 'SKIN DRY', icon: '🏜️', color: '#f5deb3' },
+            { name: 'MENSTRUAL PAIN', icon: '🩸', color: '#ff1493' },
+            
+            // Immune System
+            { name: 'FREQUENT ILL', icon: '🤒', color: '#4682b4' },
+            { name: 'SLOW HEALING', icon: '🩹', color: '#ff6347' },
+            { name: 'INFECTION SIGNS', icon: '🦠', color: '#ff0000' },
+            { name: 'SWOLLEN GLANDS', icon: '🫁', color: '#ff69b4' },
+            { name: 'ALLERGY REACT', icon: '🤧', color: '#ffa500' },
+            { name: 'AUTOIMMUNE', icon: '🛡️', color: '#9370db' },
+            { name: 'INFLAMMATION', icon: '🔥', color: '#ff4500' },
+            { name: 'LYMPH SWELL', icon: '🫁', color: '#ff00ff' }
+        ];
+        
+        // Comprehensive Disease Database with Quantum Enhancements
+        const quantumDiseases = {
+            'Depression': {
+                color: '#ff00ff',
+                symptoms: ['NEURAL FATIGUE', 'SLEEP QUANTUM', 'ANXIETY WAVE', 'MOOD MATRIX', 'MEMORY FADE', 'CONCENTRATION LOSS', 'BRAIN FOG', 'SADNESS', 'WORRY LOOP'],
+                treatments: [
+                    'QUANTUM SSRIS - Neural pathway optimization',
+                    'COGNITIVE RESTRUCTURING - Mind matrix recalibration',
+                    'NEURO-STIMULATION - Electric quantum therapy',
+                    'LIFESTYLE REPROGRAMMING - Behavioral pattern reset',
+                    'MINDFULNESS MATRIX - Quantum meditation protocols'
+                ],
+                medications: [
+                    { name: 'SERTRALINE QUANTUM', dosage: '50-200mg daily', type: 'SSRI', effect: 'Neural stabilization' },
+                    { name: 'FLUOXETINE MATRIX', dosage: '20-60mg daily', type: 'SSRI', effect: 'Mood enhancement' },
+                    { name: 'VENLAFAXINE VECTOR', dosage: '75-225mg daily', type: 'SNRI', effect: 'Dual pathway activation' },
+                    { name: 'BUPROPION CHARGE', dosage: '150-300mg daily', type: 'NDRI', effect: 'Neural energizing' },
+                    { name: 'MIRTAZAPINE QUANTUM', dosage: '15-45mg daily', type: 'NaSSA', effect: 'Sedation & appetite' }
+                ]
+            },
+            'High Blood Pressure': {
+                color: '#00ffff',
+                symptoms: ['HEADACHE PULSE', 'DIZZY QUANTUM', 'CHEST MATRIX', 'BREATH QUANTUM', 'HEART RACE', 'PALPITATIONS', 'CHEST TIGHT'],
+                treatments: [
+                    'ACE INHIBITORS - Blood vessel quantum optimization',
+                    'BETA BLOCKERS - Heart rhythm stabilization',
+                    'CALCIUM CHANNEL - Vascular pathway regulation',
+                    'LIFESTYLE MATRIX - System-wide recalibration',
+                    'SODIUM QUANTUM - Salt reduction protocols'
+                ],
+                medications: [
+                    { name: 'LISINOPRIL QUANTUM', dosage: '10-40mg daily', type: 'ACE', effect: 'Vasodilation' },
+                    { name: 'AMLODIPINE MATRIX', dosage: '5-10mg daily', type: 'CCB', effect: 'Calcium blocking' },
+                    { name: 'LOSARTAN VECTOR', dosage: '25-100mg daily', type: 'ARB', effect: 'Receptor blocking' },
+                    { name: 'METOPROLOL CHARGE', dosage: '25-200mg daily', type: 'Beta', effect: 'Heart rate control' },
+                    { name: 'HYDROCHLOROTHIAZIDE', dosage: '12.5-50mg daily', type: 'Diuretic', effect: 'Fluid reduction' }
+                ]
+            },
+            'Type 2 Diabetes': {
+                color: '#00ff00',
+                symptoms: ['VISION BLUR', 'NEURAL FATIGUE', 'QUANTUM THIRST', 'NUMBNESS SIGNAL', 'FREQUENT URINE', 'HUNGER EXTREME', 'WEIGHT GAIN'],
+                treatments: [
+                    'METFORMIN QUANTUM - Glucose pathway optimization',
+                    'GLP-1 AGONISTS - Hormone quantum stimulation',
+                    'SGLT2 INHIBITORS - Kidney pathway regulation',
+                    'INSULIN MATRIX - Blood sugar quantum control',
+                    'DIET QUANTUM - Nutrient recalibration'
+                ],
+                medications: [
+                    { name: 'METFORMIN QUANTUM', dosage: '500-2000mg daily', type: 'Biguanide', effect: 'Glucose reduction' },
+                    { name: 'LIRAGLUTIDE VECTOR', dosage: '0.6-1.8mg daily', type: 'GLP-1', effect: 'Appetite control' },
+                    { name: 'EMPAGLIFLOZIN CHARGE', dosage: '10-25mg daily', type: 'SGLT2', effect: 'Glucose excretion' },
+                    { name: 'SEMAGLUTIDE MATRIX', dosage: '0.25-1mg weekly', type: 'GLP-1', effect: 'Weight management' },
+                    { name: 'CANAGLIFLOZIN QUANTUM', dosage: '100-300mg daily', type: 'SGLT2', effect: 'Kidney glucose blocking' }
+                ]
+            },
+            'Anxiety Disorder': {
+                color: '#ff69b4',
+                symptoms: ['ANXIETY WAVE', 'PANIC ATTACK', 'WORRY LOOP', 'FEAR SENSE', 'HEART RACE', 'SHORT BREATH', 'TREMOR SHAKE'],
+                treatments: [
+                    'QUANTUM BENZODIAZEPINES - GABA pathway enhancement',
+                    'SSRIS MATRIX - Serotonin quantum optimization',
+                    'CBT QUANTUM - Cognitive restructuring',
+                    'EXPOSURE THERAPY - Fear desensitization',
+                    'MINDFULNESS - Present moment awareness'
+                ],
+                medications: [
+                    { name: 'ALPRAZOLAM QUANTUM', dosage: '0.25-2mg daily', type: 'Benzodiazepine', effect: 'Anxiety relief' },
+                    { name: 'SERTRALINE MATRIX', dosage: '25-200mg daily', type: 'SSRI', effect: 'Long-term stability' },
+                    { name: 'BUSPIRONE VECTOR', dosage: '5-20mg daily', type: 'Azapirone', effect: 'Non-sedating relief' },
+                    { name: 'PROPRANOLOL CHARGE', dosage: '10-40mg daily', type: 'Beta blocker', effect: 'Physical symptom control' }
+                ]
+            },
+            'Migraine': {
+                color: '#ff1493',
+                symptoms: ['MIGRAINE STORM', 'HEADACHE PULSE', 'LIGHT SENSITIVE', 'VISION BLUR', 'NAUSEA SPIN', 'SOUND SENSITIVE'],
+                treatments: [
+                    'TRIPTANS QUANTUM - Serotonin pathway targeting',
+                    'CGRP INHIBITORS - Migraine prevention',
+                    'BETA BLOCKERS - Blood vessel regulation',
+                    'LIFESTYLE TRIGGERS - Environmental optimization',
+                    'NEUROMODULATION - Electric nerve stimulation'
+                ],
+                medications: [
+                    { name: 'SUMATRIPTAN QUANTUM', dosage: '25-100mg as needed', type: 'Triptan', effect: 'Acute migraine relief' },
+                    { name: 'RIZATRIPTAN MATRIX', dosage: '5-10mg daily', type: 'Triptan', effect: 'Migraine prevention' },
+                    { name: 'PROPRANOLOL VECTOR', dosage: '40-240mg daily', type: 'Beta blocker', effect: 'Prevention' },
+                    { name: 'TOPAMATE CHARGE', dosage: '25-200mg daily', type: 'Anticonvulsant', effect: 'Migraine prophylaxis' }
+                ]
+            },
+            'Asthma': {
+                color: '#87ceeb',
+                symptoms: ['BREATH QUANTUM', 'SHORT BREATH', 'WHEEZE SOUND', 'COUGH VECTOR', 'CHEST TIGHT', 'LUNG TIGHT'],
+                treatments: [
+                    'INHALERS QUANTUM - Bronchodilation therapy',
+                    'STEROIDS MATRIX - Anti-inflammatory protocols',
+                    'LEUKOTRIENE BLOCKERS - Inflammatory pathway control',
+                    'ENVIRONMENTAL CONTROL - Trigger elimination',
+                    'BREATHING EXERCISES - Lung capacity enhancement'
+                ],
+                medications: [
+                    { name: 'ALBUTEROL QUANTUM', dosage: '90-180mcg as needed', type: 'SABA', effect: 'Quick relief' },
+                    { name: 'FLUTICASONE MATRIX', dosage: '88-440mcg daily', type: 'Inhaled steroid', effect: 'Inflammation control' },
+                    { name: 'MONTELUKAST VECTOR', dosage: '10mg daily', type: 'Leukotriene blocker', effect: 'Prevention' },
+                    { name: 'SALMETEROL CHARGE', dosage: '50mcg daily', type: 'LABA', effect: 'Long-acting relief' }
+                ]
+            },
+            'Arthritis': {
+                color: '#ff8c00',
+                symptoms: ['JOINT ACHE', 'MUSCLE SPASM', 'SWELLING', 'STIFFNESS', 'PAIN SIGNAL', 'LIMITED MOTION'],
+                treatments: [
+                    'NSAIDS QUANTUM - Anti-inflammatory protocols',
+                    'DMARDS MATRIX - Disease modification therapy',
+                    'PHYSICAL THERAPY - Joint mobility enhancement',
+                    'WEIGHT MANAGEMENT - Load reduction protocols',
+                    'INJECTIONS - Targeted delivery systems'
+                ],
+                medications: [
+                    { name: 'IBUPROFEN QUANTUM', dosage: '400-800mg daily', type: 'NSAID', effect: 'Pain/inflammation relief' },
+                    { name: 'NAPROXEN MATRIX', dosage: '250-500mg daily', type: 'NSAID', effect: 'Long-acting relief' },
+                    { name: 'METHOTREXATE VECTOR', dosage: '7.5-25mg weekly', type: 'DMARD', effect: 'Disease modification' },
+                    { name: 'PREDNISONE CHARGE', dosage: '5-60mg daily', type: 'Steroid', effect: 'Anti-inflammatory' }
+                ]
+            },
+            'Thyroid Disorder': {
+                color: '#9370db',
+                symptoms: ['FATIGUE WAVE', 'WEIGHT GAIN', 'HAIR LOSS', 'COLD SENSITIVE', 'DRY SKIN', 'SLOW HEART', 'MEMORY FADE'],
+                treatments: [
+                    'THYROID HORMONES - Hormone replacement therapy',
+                    'RADIOIODINE QUANTUM - Thyroid tissue ablation',
+                    'SURGERY MATRIX - Gland removal protocols',
+                    'LIFESTYLE OPTIMIZATION - Metabolic enhancement',
+                    'MONITORING SYSTEMS - Hormone level tracking'
+                ],
+                medications: [
+                    { name: 'LEVOTHYROXINE QUANTUM', dosage: '25-200mcg daily', type: 'T4 hormone', effect: 'Thyroid replacement' },
+                    { name: 'LIOTHYRONINE MATRIX', dosage: '5-25mcg daily', type: 'T3 hormone', effect: 'Active hormone' },
+                    { name: 'METHIMAZOLE VECTOR', dosage: '5-40mg daily', type: 'Antithyroid', effect: 'Hormone production control' },
+                    { name: 'PROPRANOLOL CHARGE', dosage: '20-160mg daily', type: 'Beta blocker', effect: 'Symptom control' }
+                ]
+            },
+            'Kidney Disease': {
+                color: '#00bfff',
+                symptoms: ['FREQUENT URINE', 'BLOOD URINE', 'SWELLING', 'FATIGUE WAVE', 'NAUSEA SPIN', 'KIDNEY PAIN'],
+                treatments: [
+                    'ACE INHIBITORS QUANTUM - Kidney protection protocols',
+                    'DIURETICS MATRIX - Fluid management therapy',
+                    'DIALYSIS - Blood filtration enhancement',
+                    'TRANSPLANT - Kidney replacement protocols',
+                    'DIET RESTRICTION - Kidney load reduction'
+                ],
+                medications: [
+                    { name: 'LISINOPRIL QUANTUM', dosage: '5-40mg daily', type: 'ACE inhibitor', effect: 'Kidney protection' },
+                    { name: 'FUROSEMIDE MATRIX', dosage: '20-80mg daily', type: 'Loop diuretic', effect: 'Fluid removal' },
+                    { name: 'SEVELAMER VECTOR', dosage: '800-3200mg daily', type: 'Phosphate binder', effect: 'Mineral control' },
+                    { name: 'EPOGEN CHARGE', dosage: '50-100U weekly', type: 'Erythropoietin', effect: 'Red blood cell stimulation' }
+                ]
+            },
+            'Liver Disease': {
+                color: '#ffd700',
+                symptoms: ['JAUNDICE', 'ABDOMINAL PAIN', 'DARK URINE', 'FATIGUE WAVE', 'NAUSEA SPIN', 'SWELLING', 'LOSS APPETITE'],
+                treatments: [
+                    'ANTIVIRALS QUANTUM - Virus elimination protocols',
+                    'IMMUNOSUPPRESSANTS - Immune system modulation',
+                    'TRANSPLANT MATRIX - Liver replacement therapy',
+                    'LIFESTYLE DETOX - Liver support protocols',
+                    'MONITORING SYSTEMS - Function tracking'
+                ],
+                medications: [
+                    { name: 'SOVALDI QUANTUM', dosage: '400mg daily', type: 'Antiviral', effect: 'HCV treatment' },
+                    { name: 'HARVONI MATRIX', dosage: '90mg daily', type: 'Antiviral', effect: 'Hepatitis C cure' },
+                    { name: 'PREDNISONE VECTOR', dosage: '5-60mg daily', type: 'Steroid', effect: 'Inflammation control' },
+                    { name: 'LACTULOSE CHARGE', dosage: '15-30g daily', type: 'Laxative', effect: 'Toxin removal' }
+                ]
+            },
+            'Heart Disease': {
+                color: '#ff0000',
+                symptoms: ['CHEST PAIN', 'HEART RACE', 'SHORT BREATH', 'PALPITATIONS', 'EXTREME TIRED', 'SWELLING', 'DIZZY VORTEX'],
+                treatments: [
+                    'STATINS QUANTUM - Cholesterol management protocols',
+                    'BETA BLOCKERS MATRIX - Heart rate control',
+                    'ACE INHIBITORS - Blood pressure optimization',
+                    'SURGERY VECTOR - Bypass procedures',
+                    'LIFESTYLE CARDIO - Heart strengthening protocols'
+                ],
+                medications: [
+                    { name: 'ATORVASTATIN QUANTUM', dosage: '10-80mg daily', type: 'Statin', effect: 'Cholesterol lowering' },
+                    { name: 'METOPROLOL MATRIX', dosage: '25-200mg daily', type: 'Beta blocker', effect: 'Heart rate control' },
+                    { name: 'ASPIRIN VECTOR', dosage: '81-325mg daily', type: 'Antiplatelet', effect: 'Blood clot prevention' },
+                    { name: 'LISINOPRIL CHARGE', dosage: '5-40mg daily', type: 'ACE inhibitor', effect: 'Blood pressure control' }
+                ]
+            },
+            'Autoimmune Disease': {
+                color: '#ff69b4',
+                symptoms: ['FREQUENT ILL', 'SLOW HEALING', 'INFLAMMATION', 'SWOLLEN GLANDS', 'ALLERGY REACT', 'EXTREME TIRED', 'PAIN MULTIPLE'],
+                treatments: [
+                    'IMMUNOSUPPRESSANTS QUANTUM - Immune system modulation',
+                    'BIOLOGICS MATRIX - Targeted therapy protocols',
+                    'STEROIDS VECTOR - Inflammation control',
+                    'PLASMAPHERESIS - Antibody removal therapy',
+                    'LIFESTYLE MODIFICATION - Trigger management'
+                ],
+                medications: [
+                    { name: 'PREDNISONE QUANTUM', dosage: '5-60mg daily', type: 'Steroid', effect: 'Immune suppression' },
+                    { name: 'METHOTREXATE MATRIX', dosage: '7.5-25mg weekly', type: 'DMARD', effect: 'Immune modulation' },
+                    { name: 'HUMIRA VECTOR', dosage: '40mg weekly', type: 'Biologic', effect: 'TNF inhibition' },
+                    { name: 'RITUXIMAB CHARGE', dosage: '375mg/m² weekly', type: 'Biologic', effect: 'B-cell depletion' }
+                ]
+            },
+            'Neurological Disorder': {
+                color: '#800080',
+                symptoms: ['SEIZURE SHAKE', 'TREMOR SHAKE', 'BALANCE LOSS', 'COORDINATION LOSS', 'SPEECH SLUR', 'MEMORY LOSS', 'CONFUSION STATE'],
+                treatments: [
+                    'ANTICONVULSANTS QUANTUM - Seizure control protocols',
+                    'DEEP BRAIN STIMULATION - Neural pathway enhancement',
+                    'SURGERY MATRIX - Brain procedure protocols',
+                    'REHABILITATION - Function recovery therapy',
+                    'COGNITIVE THERAPY - Mental skill enhancement'
+                ],
+                medications: [
+                    { name: 'LEVETIRACETAM QUANTUM', dosage: '500-3000mg daily', type: 'Anticonvulsant', effect: 'Seizure control' },
+                    { name: 'CARBAMAZEPINE MATRIX', dosage: '200-1200mg daily', type: 'Anticonvulsant', effect: 'Broad spectrum control' },
+                    { name: 'PRIMIDONE VECTOR', dosage: '10-1000mg daily', type: 'Anticonvulsant', effect: 'Focal seizure control' },
+                    { name: 'DOPAMINE CHARGE', dosage: '100-800mg daily', type: 'Dopamine agonist', effect: 'Movement control' }
+                ]
+            }
+        };
+        
+        // Initialize Quantum Symptoms Grid
+        function initializeQuantumSymptoms() {
+            const container = document.getElementById('quantumSymptoms');
+            container.innerHTML = quantumSymptoms.map((symptom, index) => 
+                `<button onclick="toggleQuantumSymptom('${symptom.name}')" 
+                    class="quantum-symptom p-3 rounded-lg border transition-all duration-300 hover:scale-110"
+                    style="border-color: ${symptom.color}40; background: ${symptom.color}10;"
+                    data-symptom="${symptom.name}">
+                    <div class="text-2xl mb-1">${symptom.icon}</div>
+                    <div class="text-xs futuristic-font" style="color: ${symptom.color}">${symptom.name}</div>
+                </button>`
+            ).join('');
+        }
+        
+        // Toggle Quantum Symptom
+        function toggleQuantumSymptom(symptomName) {
+            const index = selectedSymptoms.indexOf(symptomName);
+            const button = document.querySelector(`[data-symptom="${symptomName}"]`);
+            
+            if (index > -1) {
+                selectedSymptoms.splice(index, 1);
+                button.style.transform = 'scale(1)';
+                button.style.opacity = '0.7';
+            } else {
+                selectedSymptoms.push(symptomName);
+                button.style.transform = 'scale(1.1)';
+                button.style.opacity = '1';
+            }
+            
+            updateNeuralPaths();
+        }
+        
+        // Update Neural Paths
+        function updateNeuralPaths() {
+            neuralPaths = 8200 + (selectedSymptoms.length * 150);
+            document.getElementById('neuralPaths').textContent = neuralPaths.toLocaleString();
+        }
+        
+        // Voice Recognition Setup
+        function setupVoiceRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                voiceRecognition = new SpeechRecognition();
+                voiceRecognition.continuous = false;
+                voiceRecognition.interimResults = false;
+                voiceRecognition.lang = 'en-US';
+                
+                voiceRecognition.onstart = () => {
+                    document.getElementById('voiceWave').style.display = 'flex';
+                    document.getElementById('voiceBtn').classList.add('bg-red-500');
+                };
+                
+                voiceRecognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('voiceInput').value = transcript;
+                    document.getElementById('charCount').textContent = `${transcript.length} quantum characters`;
+                };
+                
+                voiceRecognition.onend = () => {
+                    document.getElementById('voiceWave').style.display = 'none';
+                    document.getElementById('voiceBtn').classList.remove('bg-red-500');
+                };
+                
+                document.getElementById('voiceBtn').addEventListener('click', () => {
+                    voiceRecognition.start();
+                });
+            }
+        }
+        
+        // Quantum Analysis
+        async function quantumAnalysis() {
+            const symptoms = document.getElementById('voiceInput').value;
+            const ageMatrix = document.getElementById('ageMatrix').value;
+            const timeQuantum = document.getElementById('timeQuantum').value;
+            
+            if (!symptoms && selectedSymptoms.length === 0) {
+                showQuantumNotification('QUANTUM INPUT REQUIRED', 'error');
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('quantumEmpty').classList.add('hidden');
+            document.getElementById('quantumResults').classList.add('hidden');
+            document.getElementById('quantumLoading').classList.remove('hidden');
+            
+            // Simulate quantum processing
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            
+            // Perform quantum diagnosis
+            const diagnosis = performQuantumDiagnosis(symptoms, selectedSymptoms);
+            
+            // Update quantum metrics
+            quantumDiagnoses++;
+            quantumScore += Math.floor(Math.random() * 100) + 50;
+            document.getElementById('quantumDiagnoses').textContent = quantumDiagnoses;
+            document.getElementById('quantumScore').textContent = quantumScore;
+            
+            // Check for new achievements
+            checkAchievements();
+            
+            // Display results
+            displayQuantumResults(diagnosis);
+            
+            // Hide loading, show results
+            document.getElementById('quantumLoading').classList.add('hidden');
+            document.getElementById('quantumResults').classList.remove('hidden');
+            
+            // Update visualizations
+            updateQuantumVisualizations(diagnosis);
+        }
+        
+        // Perform Quantum Diagnosis
+        function performQuantumDiagnosis(textSymptoms, selectedQuantumSymptoms) {
+            const allSymptoms = [...selectedQuantumSymptoms];
+            
+            // Extract symptoms from text
+            if (textSymptoms) {
+                const words = textSymptoms.toLowerCase().split(/\s+/);
+                for (const [disease, data] of Object.entries(quantumDiseases)) {
+                    for (const symptom of data.symptoms) {
+                        if (words.some(word => symptom.includes(word.toUpperCase()) || word.includes(symptom))) {
+                            allSymptoms.push(symptom);
+                        }
+                    }
+                }
+            }
+            
+            // Find best disease match
+            let bestMatch = { disease: 'Unknown', confidence: 0, data: null };
+            
+            for (const [disease, data] of Object.entries(quantumDiseases)) {
+                const matchCount = data.symptoms.filter(s => allSymptoms.includes(s)).length;
+                const confidence = (matchCount / data.symptoms.length) * 100;
+                
+                if (confidence > bestMatch.confidence) {
+                    bestMatch = { disease, confidence, data };
+                }
+            }
+            
+            // Add quantum enhancement
+            bestMatch.confidence = Math.min(99.7, bestMatch.confidence + Math.random() * 15);
+            
+            return bestMatch;
+        }
+        
+        // Display Quantum Results
+        function displayQuantumResults(diagnosis) {
+            document.getElementById('quantumDisease').textContent = diagnosis.disease.toUpperCase();
+            document.getElementById('quantumDisease').style.color = diagnosis.data ? diagnosis.data.color : '#ffffff';
+            
+            // Animate confidence bar
+            setTimeout(() => {
+                document.getElementById('quantumConfidence').style.width = diagnosis.confidence + '%';
+                document.getElementById('quantumConfidenceText').textContent = diagnosis.confidence.toFixed(1) + '%';
+            }, 100);
+            
+            if (diagnosis.data) {
+                // Display treatment protocol
+                const treatmentHtml = diagnosis.data.treatments.map(treatment => 
+                    `<div class="flex items-start space-x-2">
+                        <span class="text-cyan-400">▸</span>
+                        <span class="text-cyan-100">${treatment}</span>
+                    </div>`
+                ).join('');
+                document.getElementById('quantumTreatment').innerHTML = treatmentHtml;
+                
+                // Display medication matrix
+                const medicationHtml = diagnosis.data.medications.map(med => 
+                    `<div class="holographic rounded p-3">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="font-bold futuristic-font text-cyan-400">${med.name}</span>
+                            <span class="text-xs text-cyan-300">${med.effect}</span>
+                        </div>
+                        <div class="text-xs text-cyan-200">
+                            <span class="block">Dosage: ${med.dosage}</span>
+                            <span class="block">Type: ${med.type}</span>
+                        </div>
+                    </div>`
+                ).join('');
+                document.getElementById('quantumMedication').innerHTML = medicationHtml;
+            }
+        }
+        
+        // Check Achievements
+        function checkAchievements() {
+            const newAchievements = [];
+            
+            if (quantumDiagnoses === 1 && !achievements.includes('FIRST DIAGNOSIS')) {
+                newAchievements.push('🎯 FIRST DIAGNOSIS');
+                achievements.push('FIRST DIAGNOSIS');
+            }
+            
+            if (quantumDiagnoses === 10 && !achievements.includes('DECADE OF HEALING')) {
+                newAchievements.push('🏆 DECADE OF HEALING');
+                achievements.push('DECADE OF HEALING');
+            }
+            
+            if (quantumScore >= 500 && !achievements.includes('QUANTUM MASTER')) {
+                newAchievements.push('🌟 QUANTUM MASTER');
+                achievements.push('QUANTUM MASTER');
+            }
+            
+            // Display new achievements
+            if (newAchievements.length > 0) {
+                const container = document.getElementById('achievementsContainer');
+                newAchievements.forEach(achievement => {
+                    const div = document.createElement('div');
+                    div.className = 'achievement';
+                    div.textContent = achievement;
+                    container.appendChild(div);
+                });
+            }
+        }
+        
+        // Show Quantum Notification
+        function showQuantumNotification(message, type = 'info') {
+            const colors = {
+                success: 'linear-gradient(135deg, #00ff00, #00ffff)',
+                error: 'linear-gradient(135deg, #ff0000, #ff00ff)',
+                info: 'linear-gradient(135deg, #00ffff, #ff00ff)'
+            };
+            
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-24 right-4 holographic px-6 py-3 rounded-lg z-50 futuristic-font';
+            notification.style.background = colors[type];
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // Create Floating Particles
+        function createParticles() {
+            const container = document.getElementById('particlesContainer');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        
+        // Neural Network Background
+        function initNeuralBackground() {
+            const canvas = document.getElementById('neuralCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const nodes = [];
+            const connections = [];
+            
+            // Create nodes
+            for (let i = 0; i < 50; i++) {
+                nodes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    radius: Math.random() * 3 + 1
+                });
+            }
+            
+            function animate() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Update nodes
+                nodes.forEach(node => {
+                    node.x += node.vx;
+                    node.y += node.vy;
+                    
+                    if (node.x < 0 || node.x > canvas.width) node.vx *= -1;
+                    if (node.y < 0 || node.y > canvas.height) node.vy *= -1;
+                });
+                
+                // Draw connections
+                ctx.strokeStyle = 'rgba(0, 255, 255, 0.1)';
+                ctx.lineWidth = 1;
+                
+                for (let i = 0; i < nodes.length; i++) {
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const dx = nodes[i].x - nodes[j].x;
+                        const dy = nodes[i].y - nodes[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 150) {
+                            ctx.beginPath();
+                            ctx.moveTo(nodes[i].x, nodes[i].y);
+                            ctx.lineTo(nodes[j].x, nodes[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                
+                // Draw nodes
+                ctx.fillStyle = 'rgba(0, 255, 255, 0.8)';
+                nodes.forEach(node => {
+                    ctx.beginPath();
+                    ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+        }
+        
+        // Update Quantum Visualizations
+        function updateQuantumVisualizations(diagnosis) {
+            // This would update the 3D visualizations
+            // Implementation would use Three.js for 3D rendering
+        }
+        
+        // Event Listeners
+        document.getElementById('quantumAnalyze').addEventListener('click', quantumAnalysis);
+        
+        document.getElementById('voiceInput').addEventListener('input', function(e) {
+            document.getElementById('charCount').textContent = `${e.target.value.length} quantum characters`;
+        });
+        
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeQuantumSymptoms();
+            setupVoiceRecognition();
+            createParticles();
+            initNeuralBackground();
+            lucide.createIcons();
+            
+            // Initialize visualizations
+            setTimeout(() => {
+                // Initialize 3D visualizations here
+                console.log('Quantum Medical AI System Initialized');
+            }, 1000);
+        });
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('neuralCanvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>

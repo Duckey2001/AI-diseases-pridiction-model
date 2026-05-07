@@ -1,0 +1,604 @@
+{
+  "Depression": {
+    "category": "Mental Health",
+    "description": "A mental health disorder characterized by persistent sadness and loss of interest",
+    "symptoms": {
+      "persistent_sadness": {
+        "name": "Persistent Sadness",
+        "description": "Feeling sad, empty, or hopeless most of the day",
+        "keywords": [
+          "sad",
+          "sadness",
+          "depressed",
+          "hopeless",
+          "empty",
+          "down"
+        ],
+        "severity": "high",
+        "duration": "weeks_to_months"
+      },
+      "loss_of_interest": {
+        "name": "Loss of Interest",
+        "description": "Markedly diminished interest or pleasure in activities",
+        "keywords": [
+          "no interest",
+          "loss of interest",
+          "anhedonia",
+          "no pleasure",
+          "can't enjoy"
+        ],
+        "severity": "high",
+        "duration": "weeks_to_months"
+      },
+      "feelings_of_worthlessness": {
+        "name": "Feelings of Worthlessness",
+        "description": "Inappropriate or excessive guilt",
+        "keywords": [
+          "worthless",
+          "guilty",
+          "guilt",
+          "self-criticism",
+          "self-blame"
+        ],
+        "severity": "high",
+        "duration": "ongoing"
+      },
+      "irritability": {
+        "name": "Irritability",
+        "description": "Easily annoyed or frustrated",
+        "keywords": [
+          "irritable",
+          "angry",
+          "frustrated",
+          "annoyed",
+          "short-tempered"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "anxiety": {
+        "name": "Anxiety",
+        "description": "Feeling nervous, worried, or on edge",
+        "keywords": [
+          "anxious",
+          "nervous",
+          "worried",
+          "panic",
+          "restless"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "difficulty_concentrating": {
+        "name": "Difficulty Concentrating",
+        "description": "Trouble focusing, making decisions, or remembering",
+        "keywords": [
+          "can't concentrate",
+          "focus problems",
+          "memory issues",
+          "confusion",
+          "indecisive"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "indecision": {
+        "name": "Indecisiveness",
+        "description": "Difficulty making everyday decisions",
+        "keywords": [
+          "indecisive",
+          "can't decide",
+          "decision making",
+          "uncertain"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "fatigue": {
+        "name": "Fatigue",
+        "description": "Loss of energy and feeling tired",
+        "keywords": [
+          "tired",
+          "fatigue",
+          "exhausted",
+          "no energy",
+          "lethargic",
+          "drained"
+        ],
+        "severity": "high",
+        "duration": "ongoing"
+      },
+      "sleep_disturbances": {
+        "name": "Sleep Disturbances",
+        "description": "Insomnia or sleeping too much",
+        "keywords": [
+          "insomnia",
+          "can't sleep",
+          "sleeping too much",
+          "sleep problems",
+          "oversleeping"
+        ],
+        "severity": "high",
+        "duration": "ongoing"
+      },
+      "appetite_changes": {
+        "name": "Appetite Changes",
+        "description": "Significant weight loss or gain, appetite changes",
+        "keywords": [
+          "appetite loss",
+          "no appetite",
+          "weight loss",
+          "weight gain",
+          "overeating"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "psychomotor_changes": {
+        "name": "Psychomotor Changes",
+        "description": "Slowed movements or agitation",
+        "keywords": [
+          "slow movements",
+          "restlessness",
+          "agitation",
+          "psychomotor"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "suicidal_thoughts": {
+        "name": "Suicidal Thoughts",
+        "description": "Thoughts of death or suicide",
+        "keywords": [
+          "suicidal",
+          "self-harm",
+          "death thoughts",
+          "ending life",
+          "suicide"
+        ],
+        "severity": "critical",
+        "duration": "ongoing"
+      },
+      "social_withdrawal": {
+        "name": "Social Withdrawal",
+        "description": "Avoiding social interactions and isolation",
+        "keywords": [
+          "isolation",
+          "withdrawal",
+          "avoiding people",
+          "social anxiety",
+          "alone"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "crying_spells": {
+        "name": "Crying Spells",
+        "description": "Frequent or unexplained crying",
+        "keywords": [
+          "crying",
+          "tearful",
+          "weeping",
+          "tears",
+          "emotional"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      }
+    },
+    "medications": [
+      {
+        "name": "Sertraline",
+        "dosage": "50-200mg daily",
+        "type": "SSRI",
+        "effect": "Improves mood and energy"
+      },
+      {
+        "name": "Fluoxetine",
+        "dosage": "20-60mg daily",
+        "type": "SSRI",
+        "effect": "Reduces depressive symptoms"
+      },
+      {
+        "name": "Venlafaxine",
+        "dosage": "75-225mg daily",
+        "type": "SNRI",
+        "effect": "Dual action on serotonin and norepinephrine"
+      },
+      {
+        "name": "Bupropion",
+        "dosage": "150-300mg daily",
+        "type": "NDRI",
+        "effect": "Increases dopamine and norepinephrine"
+      }
+    ],
+    "color": "#ff00ff"
+  },
+  "High Blood Pressure": {
+    "category": "Cardiovascular",
+    "description": "A cardiovascular condition where blood pressure is consistently elevated",
+    "symptoms": {
+      "headaches": {
+        "name": "Headaches",
+        "description": "Frequent or severe headaches",
+        "keywords": [
+          "headache",
+          "migraine",
+          "head pain",
+          "pressure in head",
+          "throbbing"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "dizziness": {
+        "name": "Dizziness",
+        "description": "Feeling lightheaded or dizzy",
+        "keywords": [
+          "dizzy",
+          "lightheaded",
+          "vertigo",
+          "spinning",
+          "unsteady"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "vision_changes": {
+        "name": "Vision Changes",
+        "description": "Blurred or double vision",
+        "keywords": [
+          "blurry vision",
+          "double vision",
+          "vision problems",
+          "seeing spots",
+          "floaters"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "chest_pain": {
+        "name": "Chest Pain",
+        "description": "Pain, tightness, or pressure in chest",
+        "keywords": [
+          "chest pain",
+          "chest tightness",
+          "chest pressure",
+          "squeezing",
+          "crushing"
+        ],
+        "severity": "high",
+        "duration": "ongoing"
+      },
+      "heart_palpitations": {
+        "name": "Heart Palpitations",
+        "description": "Racing, pounding, or irregular heartbeat",
+        "keywords": [
+          "palpitations",
+          "racing heart",
+          "pounding heart",
+          "irregular heartbeat",
+          "skipped beats"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "shortness_of_breath": {
+        "name": "Shortness of Breath",
+        "description": "Difficulty breathing or feeling breathless",
+        "keywords": [
+          "shortness of breath",
+          "breathless",
+          "can't breathe",
+          "difficulty breathing",
+          "winded"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "nosebleeds": {
+        "name": "Nosebleeds",
+        "description": "Frequent or unexplained nosebleeds",
+        "keywords": [
+          "nosebleed",
+          "nose bleeding",
+          "bloody nose",
+          "nasal bleeding"
+        ],
+        "severity": "mild",
+        "duration": "ongoing"
+      },
+      "facial_flushing": {
+        "name": "Facial Flushing",
+        "description": "Redness or warmth in face",
+        "keywords": [
+          "flushing",
+          "red face",
+          "facial redness",
+          "warm face",
+          "blushing"
+        ],
+        "severity": "mild",
+        "duration": "ongoing"
+      },
+      "fatigue": {
+        "name": "Fatigue",
+        "description": "Feeling tired or lacking energy",
+        "keywords": [
+          "tired",
+          "fatigue",
+          "exhausted",
+          "no energy",
+          "lethargic"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "swelling": {
+        "name": "Swelling",
+        "description": "Swelling in legs, ankles, or hands",
+        "keywords": [
+          "swelling",
+          "edema",
+          "fluid retention",
+          "puffy",
+          "swollen"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "severe_headache": {
+        "name": "Severe Headache",
+        "description": "Worst headache of your life",
+        "keywords": [
+          "worst headache",
+          "severe headache",
+          "thunderclap headache",
+          "explosive headache"
+        ],
+        "severity": "critical",
+        "duration": "acute"
+      },
+      "difficulty_speaking": {
+        "name": "Difficulty Speaking",
+        "description": "Slurred speech or confusion",
+        "keywords": [
+          "slurred speech",
+          "difficulty speaking",
+          "confusion",
+          "trouble talking"
+        ],
+        "severity": "high",
+        "duration": "acute"
+      }
+    },
+    "medications": [
+      {
+        "name": "Lisinopril",
+        "dosage": "10-40mg daily",
+        "type": "ACE Inhibitor",
+        "effect": "Relaxes blood vessels"
+      },
+      {
+        "name": "Amlodipine",
+        "dosage": "5-10mg daily",
+        "type": "Calcium Channel Blocker",
+        "effect": "Relaxes blood vessels"
+      },
+      {
+        "name": "Losartan",
+        "dosage": "25-100mg daily",
+        "type": "ARB",
+        "effect": "Blocks angiotensin receptors"
+      },
+      {
+        "name": "Metoprolol",
+        "dosage": "25-200mg daily",
+        "type": "Beta Blocker",
+        "effect": "Reduces heart rate and blood pressure"
+      }
+    ],
+    "color": "#00ffff"
+  },
+  "Type 2 Diabetes": {
+    "category": "Metabolic",
+    "description": "A metabolic disorder characterized by high blood sugar levels",
+    "symptoms": {
+      "frequent_urination": {
+        "name": "Frequent Urination",
+        "description": "Needing to urinate more often than usual",
+        "keywords": [
+          "frequent urination",
+          "urinating often",
+          "night urination",
+          "increased urination",
+          "bathroom often"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "excessive_thirst": {
+        "name": "Excessive Thirst",
+        "description": "Feeling very thirsty and drinking more fluids",
+        "keywords": [
+          "thirsty",
+          "excessive thirst",
+          "can't get enough water",
+          "drinking a lot",
+          "dry mouth"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "extreme_hunger": {
+        "name": "Extreme Hunger",
+        "description": "Feeling hungry even after eating",
+        "keywords": [
+          "extreme hunger",
+          "always hungry",
+          "increased hunger",
+          "excessive hunger",
+          "can't get full"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "unexplained_weight_loss": {
+        "name": "Unexplained Weight Loss",
+        "description": "Losing weight without trying",
+        "keywords": [
+          "weight loss",
+          "unexplained weight loss",
+          "losing weight",
+          "weight dropping",
+          "slimming"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "fatigue": {
+        "name": "Fatigue",
+        "description": "Feeling tired and lacking energy",
+        "keywords": [
+          "tired",
+          "fatigue",
+          "exhausted",
+          "no energy",
+          "lethargic",
+          "weak"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "irritability": {
+        "name": "Irritability",
+        "description": "Easily annoyed or frustrated",
+        "keywords": [
+          "irritable",
+          "angry",
+          "frustrated",
+          "annoyed",
+          "short-tempered"
+        ],
+        "severity": "mild",
+        "duration": "ongoing"
+      },
+      "blurred_vision": {
+        "name": "Blurred Vision",
+        "description": "Difficulty seeing clearly",
+        "keywords": [
+          "blurry vision",
+          "vision problems",
+          "trouble seeing",
+          "poor vision",
+          "unclear vision"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "slow_healing": {
+        "name": "Slow Healing",
+        "description": "Cuts, sores, or wounds healing slowly",
+        "keywords": [
+          "slow healing",
+          "wounds not healing",
+          "sores not healing",
+          "infections",
+          "poor healing"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "frequent_infections": {
+        "name": "Frequent Infections",
+        "description": "Getting sick more often than usual",
+        "keywords": [
+          "frequent infections",
+          "recurrent infections",
+          "getting sick often",
+          "immune problems"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "numbness_tingling": {
+        "name": "Numbness and Tingling",
+        "description": "Numbness, burning, or tingling in hands or feet",
+        "keywords": [
+          "numbness",
+          "tingling",
+          "burning",
+          "pins and needles",
+          "neuropathy"
+        ],
+        "severity": "moderate",
+        "duration": "ongoing"
+      },
+      "dry_skin": {
+        "name": "Dry Skin",
+        "description": "Unusually dry, itchy skin",
+        "keywords": [
+          "dry skin",
+          "itchy skin",
+          "skin problems",
+          "rashes",
+          "dryness"
+        ],
+        "severity": "mild",
+        "duration": "ongoing"
+      },
+      "yeast_infections": {
+        "name": "Yeast Infections",
+        "description": "Frequent yeast infections",
+        "keywords": [
+          "yeast infections",
+          "fungal infections",
+          "thrush",
+          "vaginal infections"
+        ],
+        "severity": "mild",
+        "duration": "ongoing"
+      },
+      "diabetic_ketoacidosis": {
+        "name": "Diabetic Ketoacidosis",
+        "description": "Life-threatening complication with high blood sugar",
+        "keywords": [
+          "ketoacidosis",
+          "fruity breath",
+          "nausea vomiting",
+          "confusion",
+          "high blood sugar emergency"
+        ],
+        "severity": "critical",
+        "duration": "acute"
+      }
+    },
+    "medications": [
+      {
+        "name": "Metformin",
+        "dosage": "500-2000mg daily",
+        "type": "Biguanide",
+        "effect": "Reduces glucose production"
+      },
+      {
+        "name": "Liraglutide",
+        "dosage": "0.6-1.8mg daily",
+        "type": "GLP-1 Agonist",
+        "effect": "Improves blood sugar control"
+      },
+      {
+        "name": "Empagliflozin",
+        "dosage": "10-25mg daily",
+        "type": "SGLT2 Inhibitor",
+        "effect": "Removes glucose through kidneys"
+      },
+      {
+        "name": "Semaglutide",
+        "dosage": "0.25-1mg weekly",
+        "type": "GLP-1 Agonist",
+        "effect": "Weight and blood sugar management"
+      }
+    ],
+    "color": "#00ff00"
+  }
+}

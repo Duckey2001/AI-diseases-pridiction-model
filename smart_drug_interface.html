@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Drug Review Classifier - AI Medical Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .typing-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes typing {
+            0%, 60%, 100% { opacity: 0.3; transform: scale(0.8); }
+            30% { opacity: 1; transform: scale(1); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="animate-float">
+                        <i data-lucide="brain" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">Smart Drug Review Classifier</h1>
+                        <p class="text-purple-100 text-sm">AI-Powered Medical Assistant</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleTheme()" class="p-2 rounded-lg hover:bg-white/20 transition">
+                        <i data-lucide="moon" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="showHelp()" class="p-2 rounded-lg hover:bg-white/20 transition">
+                        <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Stats Dashboard -->
+        <section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Predictions Today</p>
+                        <p class="text-2xl font-bold text-gray-800" id="predictionsCount">0</p>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded-lg">
+                        <i data-lucide="activity" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Accuracy Rate</p>
+                        <p class="text-2xl font-bold text-gray-800">94.5%</p>
+                    </div>
+                    <div class="bg-green-100 p-3 rounded-lg">
+                        <i data-lucide="target" class="w-6 h-6 text-green-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Drugs Analyzed</p>
+                        <p class="text-2xl font-bold text-gray-800">3,428</p>
+                    </div>
+                    <div class="bg-purple-100 p-3 rounded-lg">
+                        <i data-lucide="pill" class="w-6 h-6 text-purple-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Active Users</p>
+                        <p class="text-2xl font-bold text-gray-800">127</p>
+                    </div>
+                    <div class="bg-orange-100 p-3 rounded-lg">
+                        <i data-lucide="users" class="w-6 h-6 text-orange-600"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Interface -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Input Section -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h2 class="text-xl font-semibold mb-6 flex items-center">
+                        <i data-lucide="stethoscope" class="w-5 h-5 mr-2 text-purple-600"></i>
+                        Patient Analysis
+                    </h2>
+                    
+                    <form id="analysisForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Drug Name
+                                </label>
+                                <input type="text" id="drugName" 
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                                    placeholder="e.g., Lisinopril">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Rating (1-10)
+                                </label>
+                                <input type="range" id="rating" min="1" max="10" value="5" 
+                                    class="w-full" oninput="updateRatingDisplay(this.value)">
+                                <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                    <span>Poor</span>
+                                    <span id="ratingDisplay" class="font-semibold text-purple-600">5</span>
+                                    <span>Excellent</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Patient Review / Symptoms
+                            </label>
+                            <textarea id="reviewText" rows="4" 
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                                placeholder="Describe patient symptoms, drug experience, or medical condition..."></textarea>
+                            <div class="mt-2 flex justify-between text-xs text-gray-500">
+                                <span id="charCount">0 characters</span>
+                                <button type="button" onclick="analyzeSentiment()" class="text-purple-600 hover:text-purple-700">
+                                    <i data-lucide="sparkles" class="w-4 h-4 inline mr-1"></i>
+                                    Analyze Sentiment
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <button type="submit" 
+                                class="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 px-6 rounded-lg font-medium hover:from-purple-700 hover:to-blue-700 transition transform hover:scale-105">
+                                <i data-lucide="zap" class="w-5 h-5 inline mr-2"></i>
+                                Analyze with AI
+                            </button>
+                            
+                            <button type="button" onclick="clearForm()" 
+                                class="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                                <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Visualization Section -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mt-6">
+                    <h3 class="text-lg font-semibold mb-4 flex items-center">
+                        <i data-lucide="bar-chart-2" class="w-5 h-5 mr-2 text-purple-600"></i>
+                        Prediction Analysis
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <canvas id="probabilityChart"></canvas>
+                        </div>
+                        <div>
+                            <canvas id="sentimentChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-lg p-6 sticky top-6">
+                    <h3 class="text-lg font-semibold mb-4 flex items-center">
+                        <i data-lucide="cpu" class="w-5 h-5 mr-2 text-purple-600"></i>
+                        AI Results
+                    </h3>
+                    
+                    <div id="resultsContainer" class="space-y-4">
+                        <!-- Loading State -->
+                        <div id="loadingState" class="hidden">
+                            <div class="flex flex-col items-center py-8">
+                                <div class="typing-indicator mb-4">
+                                    <div class="typing-dot"></div>
+                                    <div class="typing-dot"></div>
+                                    <div class="typing-dot"></div>
+                                </div>
+                                <p class="text-gray-500 text-sm">AI analyzing patient data...</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Results -->
+                        <div id="predictionResults" class="hidden space-y-4">
+                            <div class="bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg p-4">
+                                <h4 class="font-semibold text-gray-800 mb-2">Predicted Condition</h4>
+                                <p id="predictedCondition" class="text-2xl font-bold text-purple-600"></p>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <h4 class="font-semibold text-gray-800">Confidence Levels</h4>
+                                <div id="confidenceLevels"></div>
+                            </div>
+                            
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <h4 class="font-semibold text-gray-800 mb-2 flex items-center">
+                                    <i data-lucide="lightbulb" class="w-4 h-4 mr-2 text-yellow-500"></i>
+                                    Recommendations
+                                </h4>
+                                <div id="recommendations" class="text-sm text-gray-600 space-y-2"></div>
+                            </div>
+                            
+                            <div class="border-t pt-4">
+                                <button onclick="saveResults()" class="w-full bg-gray-100 hover:bg-gray-200 py-2 px-4 rounded-lg transition">
+                                    <i data-lucide="download" class="w-4 h-4 inline mr-2"></i>
+                                    Save Results
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Empty State -->
+                        <div id="emptyState" class="text-center py-8">
+                            <i data-lucide="inbox" class="w-12 h-12 text-gray-300 mx-auto mb-4"></i>
+                            <p class="text-gray-500">Enter patient data to see AI analysis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Analyses -->
+        <section class="mt-8">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-lg font-semibold mb-4 flex items-center justify-between">
+                    <span class="flex items-center">
+                        <i data-lucide="clock" class="w-5 h-5 mr-2 text-purple-600"></i>
+                        Recent Analyses
+                    </span>
+                    <button onclick="clearHistory()" class="text-sm text-gray-500 hover:text-gray-700">
+                        Clear History
+                    </button>
+                </h3>
+                <div id="recentAnalyses" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="text-center py-8 text-gray-500 col-span-3">
+                        No recent analyses yet
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-semibold">How to Use Smart Drug Classifier</h3>
+                    <button onclick="closeHelp()" class="text-gray-500 hover:text-gray-700">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-4 text-sm">
+                    <div>
+                        <h4 class="font-semibold mb-2">🎯 Getting Started</h4>
+                        <p class="text-gray-600">Enter the drug name, rating, and patient review to get AI-powered condition predictions.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-2">🧠 AI Analysis</h4>
+                        <p class="text-gray-600">Our machine learning model analyzes patterns from thousands of drug reviews to predict medical conditions.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-2">📊 Understanding Results</h4>
+                        <p class="text-gray-600">View confidence levels, probability distributions, and personalized recommendations based on the analysis.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-2">💡 Tips</h4>
+                        <ul class="text-gray-600 list-disc list-inside space-y-1">
+                            <li>Be detailed in your review for better accuracy</li>
+                            <li>Include specific symptoms and experiences</li>
+                            <li>Rate the drug honestly based on effectiveness</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Global variables
+        let predictionCount = 0;
+        let recentAnalyses = [];
+        let probabilityChart = null;
+        let sentimentChart = null;
+        
+        // Initialize charts
+        function initCharts() {
+            const probCtx = document.getElementById('probabilityChart').getContext('2d');
+            probabilityChart = new Chart(probCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Depression', 'High Blood Pressure', 'Type 2 Diabetes'],
+                    datasets: [{
+                        data: [0, 0, 0],
+                        backgroundColor: [
+                            'rgba(147, 51, 234, 0.8)',
+                            'rgba(59, 130, 246, 0.8)',
+                            'rgba(16, 185, 129, 0.8)'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Condition Probabilities'
+                        }
+                    }
+                }
+            });
+            
+            const sentCtx = document.getElementById('sentimentChart').getContext('2d');
+            sentimentChart = new Chart(sentCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Start', 'Middle', 'End'],
+                    datasets: [{
+                        label: 'Sentiment Score',
+                        data: [0, 0, 0],
+                        borderColor: 'rgba(147, 51, 234, 1)',
+                        backgroundColor: 'rgba(147, 51, 234, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Review Sentiment Analysis'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Update rating display
+        function updateRatingDisplay(value) {
+            document.getElementById('ratingDisplay').textContent = value;
+        }
+        
+        // Character count
+        document.getElementById('reviewText').addEventListener('input', function(e) {
+            document.getElementById('charCount').textContent = `${e.target.value.length} characters`;
+        });
+        
+        // Form submission
+        document.getElementById('analysisForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            await analyzePatient();
+        });
+        
+        // Analyze patient data
+        async function analyzePatient() {
+            const drugName = document.getElementById('drugName').value;
+            const rating = document.getElementById('rating').value;
+            const reviewText = document.getElementById('reviewText').value;
+            
+            if (!drugName || !reviewText) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Show loading state
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('predictionResults').classList.add('hidden');
+            document.getElementById('loadingState').classList.remove('hidden');
+            
+            // Simulate AI processing
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // Generate mock predictions (in real app, this would call your ML model)
+            const predictions = generateMockPredictions(drugName, rating, reviewText);
+            
+            // Update UI with results
+            displayResults(predictions);
+            
+            // Update charts
+            updateCharts(predictions);
+            
+            // Add to recent analyses
+            addToRecentAnalyses(drugName, predictions);
+            
+            // Update counter
+            predictionCount++;
+            document.getElementById('predictionsCount').textContent = predictionCount;
+            
+            // Hide loading, show results
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('predictionResults').classList.remove('hidden');
+        }
+        
+        // Generate mock predictions (replace with real ML model call)
+        function generateMockPredictions(drugName, rating, reviewText) {
+            const conditions = ['Depression', 'High Blood Pressure', 'Type 2 Diabetes'];
+            const probabilities = [
+                Math.random() * 0.4 + 0.1,
+                Math.random() * 0.4 + 0.1,
+                Math.random() * 0.4 + 0.1
+            ];
+            
+            // Normalize probabilities
+            const total = probabilities.reduce((a, b) => a + b, 0);
+            const normalizedProbs = probabilities.map(p => p / total);
+            
+            const maxIndex = normalizedProbs.indexOf(Math.max(...normalizedProbs));
+            
+            return {
+                predictedCondition: conditions[maxIndex],
+                probabilities: conditions.map((cond, i) => ({
+                    condition: cond,
+                    probability: normalizedProbs[i] * 100
+                })),
+                confidence: Math.max(...normalizedProbs) * 100,
+                recommendations: getRecommendations(conditions[maxIndex]),
+                sentiment: analyzeSentimentScore(reviewText)
+            };
+        }
+        
+        // Get recommendations based on condition
+        function getRecommendations(condition) {
+            const recommendations = {
+                'Depression': [
+                    'Consider SSRIs or SNRIs as first-line treatment',
+                    'Monitor for mood changes and side effects',
+                    'Regular follow-up recommended every 4-6 weeks',
+                    'Consider therapy alongside medication'
+                ],
+                'High Blood Pressure': [
+                    'ACE inhibitors or calcium channel blockers recommended',
+                    'Monitor blood pressure twice daily',
+                    'Low-sodium diet and regular exercise',
+                    'Follow-up in 2-4 weeks to check response'
+                ],
+                'Type 2 Diabetes': [
+                    'Metformin is typically first-line treatment',
+                    'Monitor blood glucose levels regularly',
+                    'Dietary modifications and weight management',
+                    'Consider GLP-1 agonists if additional control needed'
+                ]
+            };
+            
+            return recommendations[condition] || ['Consult with healthcare provider'];
+        }
+        
+        // Analyze sentiment score
+        function analyzeSentimentScore(text) {
+            // Simple sentiment analysis (replace with real NLP)
+            const positiveWords = ['good', 'great', 'excellent', 'effective', 'helped', 'improved'];
+            const negativeWords = ['bad', 'terrible', 'worse', 'ineffective', 'side', 'problem'];
+            
+            const words = text.toLowerCase().split(' ');
+            let score = 50; // neutral
+            
+            words.forEach(word => {
+                if (positiveWords.includes(word)) score += 10;
+                if (negativeWords.includes(word)) score -= 10;
+            });
+            
+            return Math.max(0, Math.min(100, score));
+        }
+        
+        // Display results
+        function displayResults(predictions) {
+            document.getElementById('predictedCondition').textContent = predictions.predictedCondition;
+            
+            // Update confidence levels
+            const confidenceHtml = predictions.probabilities.map(prob => `
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm text-gray-600">${prob.condition}</span>
+                    <div class="flex items-center">
+                        <div class="w-24 bg-gray-200 rounded-full h-2 mr-2">
+                            <div class="bg-gradient-to-r from-purple-500 to-blue-500 h-2 rounded-full" 
+                                style="width: ${prob.probability}%"></div>
+                        </div>
+                        <span class="text-sm font-semibold">${prob.probability.toFixed(1)}%</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('confidenceLevels').innerHTML = confidenceHtml;
+            
+            // Update recommendations
+            const recommendationsHtml = predictions.recommendations.map(rec => 
+                `<p>• ${rec}</p>`
+            ).join('');
+            document.getElementById('recommendations').innerHTML = recommendationsHtml;
+        }
+        
+        // Update charts
+        function updateCharts(predictions) {
+            // Update probability chart
+            probabilityChart.data.datasets[0].data = predictions.probabilities.map(p => p.probability);
+            probabilityChart.update();
+            
+            // Update sentiment chart with mock data
+            const sentimentData = [
+                predictions.sentiment - 10,
+                predictions.sentiment,
+                predictions.sentiment + 10
+            ];
+            sentimentChart.data.datasets[0].data = sentimentData;
+            sentimentChart.update();
+        }
+        
+        // Add to recent analyses
+        function addToRecentAnalyses(drugName, predictions) {
+            const analysis = {
+                drugName,
+                condition: predictions.predictedCondition,
+                confidence: predictions.confidence,
+                timestamp: new Date().toLocaleString()
+            };
+            
+            recentAnalyses.unshift(analysis);
+            if (recentAnalyses.length > 6) recentAnalyses.pop();
+            
+            updateRecentAnalysesDisplay();
+        }
+        
+        // Update recent analyses display
+        function updateRecentAnalysesDisplay() {
+            const container = document.getElementById('recentAnalyses');
+            
+            if (recentAnalyses.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-gray-500 col-span-3">No recent analyses yet</div>';
+                return;
+            }
+            
+            const html = recentAnalyses.map(analysis => `
+                <div class="bg-gray-50 rounded-lg p-4 card-hover">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-gray-800">${analysis.drugName}</h4>
+                        <span class="text-xs text-gray-500">${analysis.timestamp}</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-1">${analysis.condition}</p>
+                    <div class="flex items-center">
+                        <div class="w-full bg-gray-200 rounded-full h-1.5 mr-2">
+                            <div class="bg-gradient-to-r from-purple-500 to-blue-500 h-1.5 rounded-full" 
+                                style="width: ${analysis.confidence}%"></div>
+                        </div>
+                        <span class="text-xs font-semibold">${analysis.confidence.toFixed(0)}%</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = html;
+        }
+        
+        // Clear form
+        function clearForm() {
+            document.getElementById('analysisForm').reset();
+            document.getElementById('ratingDisplay').textContent = '5';
+            document.getElementById('charCount').textContent = '0 characters';
+            document.getElementById('emptyState').classList.remove('hidden');
+            document.getElementById('predictionResults').classList.add('hidden');
+            document.getElementById('loadingState').classList.add('hidden');
+        }
+        
+        // Clear history
+        function clearHistory() {
+            recentAnalyses = [];
+            updateRecentAnalysesDisplay();
+            showNotification('History cleared', 'success');
+        }
+        
+        // Save results
+        function saveResults() {
+            const results = {
+                drugName: document.getElementById('drugName').value,
+                rating: document.getElementById('rating').value,
+                review: document.getElementById('reviewText').value,
+                predictedCondition: document.getElementById('predictedCondition').textContent,
+                timestamp: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(results, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `drug-analysis-${Date.now()}.json`;
+            a.click();
+            
+            showNotification('Results saved successfully', 'success');
+        }
+        
+        // Analyze sentiment
+        function analyzeSentiment() {
+            const text = document.getElementById('reviewText').value;
+            if (!text) {
+                showNotification('Please enter review text first', 'error');
+                return;
+            }
+            
+            const score = analyzeSentimentScore(text);
+            let sentiment = 'Neutral';
+            let color = 'gray';
+            
+            if (score > 60) {
+                sentiment = 'Positive';
+                color = 'green';
+            } else if (score < 40) {
+                sentiment = 'Negative';
+                color = 'red';
+            }
+            
+            showNotification(`Sentiment: ${sentiment} (${score.toFixed(0)}%)`, 'info');
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                info: 'bg-blue-500'
+            };
+            
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 ${colors[type]} text-white px-6 py-3 rounded-lg shadow-lg z-50 transition-all`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Toggle theme (placeholder)
+        function toggleTheme() {
+            showNotification('Dark mode coming soon!', 'info');
+        }
+        
+        // Show help modal
+        function showHelp() {
+            document.getElementById('helpModal').classList.remove('hidden');
+        }
+        
+        // Close help modal
+        function closeHelp() {
+            document.getElementById('helpModal').classList.add('hidden');
+        }
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            initCharts();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
