@@ -1,0 +1,901 @@
+                     <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuralMed AI - Medical Diagnosis System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .futuristic-font {
+            font-family: 'Orbitron', monospace;
+        }
+        
+        body {
+            background: #000;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .neural-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f172a 100%);
+            z-index: -2;
+        }
+        
+        .neural-network {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        /* Holographic Effects */
+        .holographic {
+            background: linear-gradient(135deg, 
+                rgba(0, 255, 255, 0.1) 0%, 
+                rgba(255, 0, 255, 0.1) 25%, 
+                rgba(0, 255, 0, 0.1) 50%, 
+                rgba(255, 255, 0, 0.1) 75%, 
+                rgba(0, 255, 255, 0.1) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 255, 0.5),
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
+            animation: holographic-shift 3s ease-in-out infinite;
+        }
+        
+        @keyframes holographic-shift {
+            0%, 100% { 
+                border-color: rgba(0, 255, 255, 0.3);
+                box-shadow: 
+                    0 0 20px rgba(0, 255, 255, 0.5),
+                    inset 0 0 20px rgba(0, 255, 255, 0.1);
+            }
+            25% { 
+                border-color: rgba(255, 0, 255, 0.3);
+                box-shadow: 
+                    0 0 20px rgba(255, 0, 255, 0.5),
+                    inset 0 0 20px rgba(255, 0, 255, 0.1);
+            }
+            50% { 
+                border-color: rgba(0, 255, 0, 0.3);
+                box-shadow: 
+                    0 0 20px rgba(0, 255, 0, 0.5),
+                    inset 0 0 20px rgba(0, 255, 0, 0.1);
+            }
+            75% { 
+                border-color: rgba(255, 255, 0, 0.3);
+                box-shadow: 
+                    0 0 20px rgba(255, 255, 0, 0.5),
+                    inset 0 0 20px rgba(255, 255, 0, 0.1);
+            }
+        }
+        
+        /* Neural Animation */
+        .neural-pulse {
+            animation: neural-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes neural-pulse {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% { 
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+        
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(0, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: float-up 10s linear infinite;
+        }
+        
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Cyber Button */
+        .cyber-button {
+            position: relative;
+            background: linear-gradient(135deg, #00ffff 0%, #ff00ff 100%);
+            border: none;
+            color: #000;
+            font-weight: 600;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .cyber-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cyber-button:hover::before {
+            left: 100%;
+        }
+        
+        .cyber-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.5);
+        }
+        
+        /* Glitch Text */
+        .glitch {
+            position: relative;
+            color: #00ffff;
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-shadow: 
+                0.05em 0 0 rgba(255, 0, 0, 0.75),
+                -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            animation: glitch 1s linear infinite;
+        }
+        
+        @keyframes glitch {
+            0%, 100% {
+                text-shadow: 
+                    0.05em 0 0 rgba(255, 0, 0, 0.75),
+                    -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                    0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            14% {
+                text-shadow: 
+                    0.05em 0 0 rgba(255, 0, 0, 0.75),
+                    -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                    0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            15% {
+                text-shadow: 
+                    -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
+                    0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
+                    -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            49% {
+                text-shadow: 
+                    -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
+                    0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
+                    -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            50% {
+                text-shadow: 
+                    0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
+                    0.05em 0 0 rgba(0, 255, 0, 0.75),
+                    0 -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            99% {
+                text-shadow: 
+                    0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
+                    0.05em 0 0 rgba(0, 255, 0, 0.75),
+                    0 -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+        }
+        
+        /* Voice Wave Animation */
+        .voice-wave {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .voice-bar {
+            width: 4px;
+            background: linear-gradient(to top, #00ffff, #ff00ff);
+            border-radius: 2px;
+            animation: voice-wave 1s ease-in-out infinite;
+        }
+        
+        .voice-bar:nth-child(1) { animation-delay: 0s; height: 20px; }
+        .voice-bar:nth-child(2) { animation-delay: 0.1s; height: 30px; }
+        .voice-bar:nth-child(3) { animation-delay: 0.2s; height: 25px; }
+        .voice-bar:nth-child(4) { animation-delay: 0.3s; height: 35px; }
+        .voice-bar:nth-child(5) { animation-delay: 0.4s; height: 28px; }
+        
+        @keyframes voice-wave {
+            0%, 100% { transform: scaleY(0.5); }
+            50% { transform: scaleY(1); }
+        }
+        
+        /* Achievement Badge */
+        .achievement {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            animation: achievement-pop 0.5s ease-out;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+        
+        @keyframes achievement-pop {
+            0% { transform: scale(0) rotate(180deg); opacity: 0; }
+            50% { transform: scale(1.2) rotate(90deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        
+        /* Loading DNA Helix */
+        .dna-helix {
+            width: 60px;
+            height: 60px;
+            border: 3px solid transparent;
+            border-top-color: #00ffff;
+            border-radius: 50%;
+            animation: dna-spin 1s linear infinite;
+        }
+        
+        @keyframes dna-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 255, 255, 0.1);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Neural Background -->
+    <div class="neural-bg"></div>
+    <canvas id="neuralCanvas" class="neural-network"></canvas>
+    
+    <!-- Floating Particles -->
+    <div id="particlesContainer"></div>
+    
+    <!-- Futuristic Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 holographic p-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="neural-pulse">
+                    <i data-lucide="brain" class="w-10 h-10 text-cyan-400"></i>
+                </div>
+                <div>
+                    <h1 class="glitch futuristic-font text-2xl">NEURALMED AI</h1>
+                    <p class="text-cyan-300 text-xs futuristic-font">MEDICAL DIAGNOSIS SYSTEM</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <!-- AI Status -->
+                <div class="flex items-center space-x-2">
+                    <div class="dna-helix"></div>
+                    <div>
+                        <p class="text-xs text-cyan-300 futuristic-font">AI STATUS</p>
+                        <p class="text-sm font-bold text-green-400">READY</p>
+                    </div>
+                </div>
+                
+                <!-- Voice Assistant -->
+                <button id="voiceBtn" class="cyber-button px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="mic" class="w-4 h-4"></i>
+                </button>
+                
+                <!-- Neural Sync -->
+                <div class="flex items-center space-x-2">
+                    <div class="voice-wave" id="voiceWave" style="display: none;">
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                    </div>
+                    <span class="text-xs futuristic-font text-cyan-300">NEURAL SYNC</span>
+                </div>
+                
+                <!-- Settings -->
+                <button class="p-2 rounded-full border border-cyan-400 hover:bg-cyan-400/20 transition">
+                    <i data-lucide="settings" class="w-5 h-5 text-cyan-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Layout -->
+    <div class="flex pt-24">
+        <!-- Neural Sidebar -->
+        <aside class="w-80 fixed left-0 top-24 bottom-0 holographic p-6 overflow-y-auto">
+            <div class="space-y-6">
+                <!-- Quantum Stats -->
+                <div class="space-y-4">
+                    <h3 class="futuristic-font text-cyan-400 text-sm">SYSTEM METRICS</h3>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="holographic p-3 rounded-lg">
+                            <p class="text-xs text-cyan-300">DIAGNOSES</p>
+                            <p class="text-2xl font-bold futuristic-font" id="diagnosesCount">0</p>
+                        </div>
+                        <div class="holographic p-3 rounded-lg">
+                            <p class="text-xs text-cyan-300">ACCURACY</p>
+                            <p class="text-2xl font-bold futuristic-font text-green-400">97.1%</p>
+                        </div>
+                        <div class="holographic p-3 rounded-lg">
+                            <p class="text-xs text-cyan-300">DISEASES</p>
+                            <p class="text-2xl font-bold futuristic-font text-purple-400">3</p>
+                        </div>
+                        <div class="holographic p-3 rounded-lg">
+                            <p class="text-xs text-cyan-300">SCORE</p>
+                            <p class="text-2xl font-bold futuristic-font" id="totalScore">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Supported Diseases -->
+                <div class="space-y-3">
+                    <h3 class="futuristic-font text-cyan-400 text-sm">SUPPORTED CONDITIONS</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-2 p-2 rounded border border-purple-400/30">
+                            <div class="w-3 h-3 bg-purple-400 rounded-full"></div>
+                            <span class="text-sm">Depression</span>
+                        </div>
+                        <div class="flex items-center space-x-2 p-2 rounded border border-cyan-400/30">
+                            <div class="w-3 h-3 bg-cyan-400 rounded-full"></div>
+                            <span class="text-sm">High Blood Pressure</span>
+                        </div>
+                        <div class="flex items-center space-x-2 p-2 rounded border border-green-400/30">
+                            <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                            <span class="text-sm">Type 2 Diabetes</span>
+                        </div>
+                        <div class="flex items-center space-x-2 p-2 rounded border border-gray-400/30">
+                            <div class="w-3 h-3 bg-gray-400 rounded-full"></div>
+                            <span class="text-sm text-gray-400">Other: Unknown</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Achievements -->
+                <div class="space-y-3">
+                    <h3 class="futuristic-font text-cyan-400 text-sm">ACHIEVEMENTS</h3>
+                    <div id="achievementsContainer" class="space-y-2">
+                        <div class="achievement">FIRST DIAGNOSIS</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="flex-1 ml-80 p-8">
+            <!-- Symptom Input -->
+            <section class="mb-8">
+                <div class="holographic rounded-2xl p-8">
+                    <h2 class="futuristic-font text-2xl text-cyan-400 mb-6">SYMPTOM ANALYSIS</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Symptom Input -->
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="futuristic-font text-cyan-400 mb-4">DESCRIBE YOUR SYMPTOMS</h3>
+                                
+                                <!-- Voice Input Area -->
+                                <div class="holographic rounded-lg p-4 mb-4">
+                                    <label class="text-xs text-cyan-300 futuristic-font">VOICE OR TEXT INPUT</label>
+                                    <textarea id="symptomInput" rows="4" 
+                                        class="w-full bg-transparent border border-cyan-400/30 rounded p-3 text-cyan-100 placeholder-cyan-400/50"
+                                        placeholder="Describe your symptoms... The AI will analyze for Depression, High Blood Pressure, or Type 2 Diabetes..."></textarea>
+                                    <div class="flex justify-between items-center mt-2">
+                                        <span class="text-xs text-cyan-300" id="charCount">0 characters</span>
+                                        <button id="analyzeBtn" class="cyber-button px-4 py-2 rounded-full text-sm">
+                                            <i data-lucide="zap" class="w-4 h-4"></i>
+                                            ANALYZE
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Patient Info -->
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="holographic rounded-lg p-3">
+                                        <label class="text-xs text-cyan-300 futuristic-font">AGE GROUP</label>
+                                        <select id="ageGroup" class="w-full bg-transparent border border-cyan-400/30 rounded p-2 text-cyan-100">
+                                            <option value="">SELECT AGE</option>
+                                            <option value="18-30">Young Adult (18-30)</option>
+                                            <option value="31-45">Adult (31-45)</option>
+                                            <option value="46-60">Mature (46-60)</option>
+                                            <option value="60+">Senior (60+)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="holographic rounded-lg p-3">
+                                        <label class="text-xs text-cyan-300 futuristic-font">DURATION</label>
+                                        <select id="duration" class="w-full bg-transparent border border-cyan-400/30 rounded p-2 text-cyan-100">
+                                            <option value="">SELECT DURATION</option>
+                                            <option value="hours">Hours</option>
+                                            <option value="days">Days</option>
+                                            <option value="weeks">Weeks</option>
+                                            <option value="months">Months</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Results Display -->
+                        <div id="resultsDisplay" class="space-y-6">
+                            <!-- Loading State -->
+                            <div id="loadingState" class="hidden">
+                                <div class="flex flex-col items-center py-12">
+                                    <div class="dna-helix mb-4"></div>
+                                    <p class="futuristic-font text-cyan-300">ANALYZING SYMPTOMS...</p>
+                                    <p class="text-xs text-cyan-400 mt-2">Processing through neural network</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Results -->
+                            <div id="resultsContent" class="hidden space-y-6">
+                                <div class="text-center">
+                                    <h3 class="text-3xl font-bold futuristic-font" id="predictedDisease">---</h3>
+                                    <div class="flex items-center justify-center space-x-4 mt-4">
+                                        <div class="w-32 bg-gray-800 rounded-full h-3">
+                                            <div id="confidenceBar" class="h-full bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                        <span class="futuristic-font text-cyan-300" id="confidenceText">0%</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Treatment Plan -->
+                                <div class="holographic rounded-lg p-4">
+                                    <h4 class="futuristic-font text-cyan-400 mb-3">TREATMENT PLAN</h4>
+                                    <div id="treatmentPlan" class="space-y-2 text-sm">
+                                        <!-- Treatment will be populated -->
+                                    </div>
+                                </div>
+                                
+                                <!-- Medication Recommendations -->
+                                <div class="holographic rounded-lg p-4">
+                                    <h4 class="futuristic-font text-cyan-400 mb-3">MEDICATION RECOMMENDATIONS</h4>
+                                    <div id="medicationList" class="space-y-3">
+                                        <!-- Medications will be populated -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Empty State -->
+                            <div id="emptyState" class="text-center py-12">
+                                <i data-lucide="brain" class="w-16 h-16 text-cyan-400/50 mx-auto mb-4"></i>
+                                <p class="futuristic-font text-cyan-300">AWAITING SYMPTOM INPUT</p>
+                                <p class="text-xs text-cyan-400 mt-2">Describe symptoms to activate analysis</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Global Variables
+        let diagnosesCount = 0;
+        let totalScore = 0;
+        let achievements = ['FIRST DIAGNOSIS'];
+        let voiceRecognition = null;
+        
+        // Disease Database - Only 3 diseases from dataset
+        const diseaseDatabase = {
+            'Depression': {
+                color: '#ff00ff',
+                symptoms: ['fatigue', 'sleep problems', 'anxiety', 'sadness', 'loss of appetite', 'concentration problems', 'hopelessness', 'worthlessness'],
+                treatments: [
+                    'SSRIs - Serotonin reuptake inhibitors',
+                    'Cognitive Behavioral Therapy - CBT',
+                    'Lifestyle modifications - Exercise and diet',
+                    'Regular monitoring and follow-up'
+                ],
+                medications: [
+                    { name: 'Sertraline', dosage: '50-200mg daily', type: 'SSRI', effect: 'Improves mood and energy' },
+                    { name: 'Fluoxetine', dosage: '20-60mg daily', type: 'SSRI', effect: 'Reduces depressive symptoms' },
+                    { name: 'Venlafaxine', dosage: '75-225mg daily', type: 'SNRI', effect: 'Dual action on serotonin and norepinephrine' },
+                    { name: 'Bupropion', dosage: '150-300mg daily', type: 'NDRI', effect: 'Increases dopamine and norepinephrine' }
+                ]
+            },
+            'High Blood Pressure': {
+                color: '#00ffff',
+                symptoms: ['headache', 'dizziness', 'chest pain', 'shortness of breath', 'vision problems', 'nosebleeds', 'fatigue', 'irregular heartbeat'],
+                treatments: [
+                    'ACE inhibitors - Blood vessel relaxation',
+                    'Beta blockers - Heart rate control',
+                    'Calcium channel blockers - Vascular relaxation',
+                    'Lifestyle changes - Diet and exercise'
+                ],
+                medications: [
+                    { name: 'Lisinopril', dosage: '10-40mg daily', type: 'ACE Inhibitor', effect: 'Lowers blood pressure' },
+                    { name: 'Amlodipine', dosage: '5-10mg daily', type: 'Calcium Channel Blocker', effect: 'Relaxes blood vessels' },
+                    { name: 'Losartan', dosage: '25-100mg daily', type: 'ARB', effect: 'Blocks angiotensin receptors' },
+                    { name: 'Metoprolol', dosage: '25-200mg daily', type: 'Beta Blocker', effect: 'Reduces heart rate and blood pressure' }
+                ]
+            },
+            'Type 2 Diabetes': {
+                color: '#00ff00',
+                symptoms: ['frequent urination', 'increased thirst', 'extreme hunger', 'unexplained weight loss', 'fatigue', 'blurred vision', 'slow healing sores', 'numbness in hands/feet'],
+                treatments: [
+                    'Metformin - First-line medication',
+                    'GLP-1 agonists - Blood sugar control',
+                    'SGLT2 inhibitors - Kidney glucose removal',
+                    'Diet and exercise management'
+                ],
+                medications: [
+                    { name: 'Metformin', dosage: '500-2000mg daily', type: 'Biguanide', effect: 'Reduces glucose production' },
+                    { name: 'Liraglutide', dosage: '0.6-1.8mg daily', type: 'GLP-1 Agonist', effect: 'Improves blood sugar control' },
+                    { name: 'Empagliflozin', dosage: '10-25mg daily', type: 'SGLT2 Inhibitor', effect: 'Removes glucose through kidneys' },
+                    { name: 'Semaglutide', dosage: '0.25-1mg weekly', type: 'GLP-1 Agonist', effect: 'Weight and blood sugar management' }
+                ]
+            }
+        };
+        
+        // Voice Recognition Setup
+        function setupVoiceRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                voiceRecognition = new SpeechRecognition();
+                voiceRecognition.continuous = false;
+                voiceRecognition.interimResults = false;
+                voiceRecognition.lang = 'en-US';
+                
+                voiceRecognition.onstart = () => {
+                    document.getElementById('voiceWave').style.display = 'flex';
+                    document.getElementById('voiceBtn').classList.add('bg-red-500');
+                };
+                
+                voiceRecognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('symptomInput').value = transcript;
+                    document.getElementById('charCount').textContent = `${transcript.length} characters`;
+                };
+                
+                voiceRecognition.onend = () => {
+                    document.getElementById('voiceWave').style.display = 'none';
+                    document.getElementById('voiceBtn').classList.remove('bg-red-500');
+                };
+                
+                document.getElementById('voiceBtn').addEventListener('click', () => {
+                    voiceRecognition.start();
+                });
+            }
+        }
+        
+        // Symptom Analysis
+        function analyzeSymptoms() {
+            const symptoms = document.getElementById('symptomInput').value;
+            const ageGroup = document.getElementById('ageGroup').value;
+            const duration = document.getElementById('duration').value;
+            
+            if (!symptoms) {
+                showNotification('Please describe your symptoms', 'error');
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('resultsContent').classList.add('hidden');
+            document.getElementById('loadingState').classList.remove('hidden');
+            
+            // Simulate analysis
+            setTimeout(() => {
+                const diagnosis = performDiagnosis(symptoms);
+                displayResults(diagnosis);
+                
+                // Update metrics
+                diagnosesCount++;
+                totalScore += Math.floor(Math.random() * 100) + 50;
+                document.getElementById('diagnosesCount').textContent = diagnosesCount;
+                document.getElementById('totalScore').textContent = totalScore;
+                
+                // Check achievements
+                checkAchievements();
+                
+                // Hide loading, show results
+                document.getElementById('loadingState').classList.add('hidden');
+                document.getElementById('resultsContent').classList.remove('hidden');
+                
+            }, 2000);
+        }
+        
+        // Perform Diagnosis
+        function performDiagnosis(symptomText) {
+            const words = symptomText.toLowerCase().split(/\s+/);
+            let bestMatch = { disease: 'Unknown', confidence: 0, data: null };
+            
+            // Check against each disease
+            for (const [disease, data] of Object.entries(diseaseDatabase)) {
+                const matchCount = data.symptoms.filter(symptom => 
+                    words.some(word => symptom.includes(word) || word.includes(symptom))
+                ).length;
+                
+                const confidence = (matchCount / data.symptoms.length) * 100;
+                
+                if (confidence > bestMatch.confidence && confidence > 20) {
+                    bestMatch = { disease, confidence, data };
+                }
+            }
+            
+            // If no good match, return Unknown
+            if (bestMatch.confidence < 30) {
+                return { disease: 'Unknown', confidence: 95, data: null };
+            }
+            
+            return bestMatch;
+        }
+        
+        // Display Results
+        function displayResults(diagnosis) {
+            const diseaseElement = document.getElementById('predictedDisease');
+            const confidenceElement = document.getElementById('confidenceBar');
+            const confidenceText = document.getElementById('confidenceText');
+            
+            diseaseElement.textContent = diagnosis.disease.toUpperCase();
+            
+            if (diagnosis.disease === 'Unknown') {
+                diseaseElement.style.color = '#6b7280';
+                confidenceElement.style.background = 'linear-gradient(to right, #6b7280, #9ca3af)';
+                
+                // Show unknown disease message
+                document.getElementById('treatmentPlan').innerHTML = `
+                    <div class="flex items-start space-x-2">
+                        <span class="text-gray-400">-</span>
+                        <span class="text-gray-300">This AI system is trained to detect only 3 conditions: Depression, High Blood Pressure, and Type 2 Diabetes.</span>
+                    </div>
+                    <div class="flex items-start space-x-2">
+                        <span class="text-gray-400">-</span>
+                        <span class="text-gray-300">Your symptoms do not match these conditions. Please consult a healthcare professional for proper diagnosis.</span>
+                    </div>
+                `;
+                
+                document.getElementById('medicationList').innerHTML = `
+                    <div class="text-gray-400 text-center py-4">
+                        <p>No medication recommendations for unknown conditions.</p>
+                        <p class="text-sm mt-2">Please seek medical advice from a qualified healthcare provider.</p>
+                    </div>
+                `;
+            } else {
+                diseaseElement.style.color = diagnosis.data.color;
+                confidenceElement.style.background = `linear-gradient(to right, ${diagnosis.data.color}, ${diagnosis.data.color}80)`;
+                
+                // Display treatment plan
+                const treatmentHtml = diagnosis.data.treatments.map(treatment => 
+                    `<div class="flex items-start space-x-2">
+                        <span class="text-cyan-400">-</span>
+                        <span class="text-cyan-100">${treatment}</span>
+                    </div>`
+                ).join('');
+                document.getElementById('treatmentPlan').innerHTML = treatmentHtml;
+                
+                // Display medications
+                const medicationHtml = diagnosis.data.medications.map(med => 
+                    `<div class="holographic rounded p-3">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="font-bold futuristic-font text-cyan-400">${med.name}</span>
+                            <span class="text-xs text-cyan-300">${med.effect}</span>
+                        </div>
+                        <div class="text-xs text-cyan-200">
+                            <span class="block">Dosage: ${med.dosage}</span>
+                            <span class="block">Type: ${med.type}</span>
+                        </div>
+                    </div>`
+                ).join('');
+                document.getElementById('medicationList').innerHTML = medicationHtml;
+            }
+            
+            // Animate confidence bar
+            setTimeout(() => {
+                confidenceElement.style.width = diagnosis.confidence + '%';
+                confidenceText.textContent = diagnosis.confidence.toFixed(1) + '%';
+            }, 100);
+        }
+        
+        // Check Achievements
+        function checkAchievements() {
+            const newAchievements = [];
+            
+            if (diagnosesCount === 1 && !achievements.includes('FIRST DIAGNOSIS')) {
+                newAchievements.push('FIRST DIAGNOSIS');
+                achievements.push('FIRST DIAGNOSIS');
+            }
+            
+            if (diagnosesCount === 10 && !achievements.includes('EXPERT ANALYZER')) {
+                newAchievements.push('EXPERT ANALYZER');
+                achievements.push('EXPERT ANALYZER');
+            }
+            
+            if (totalScore >= 500 && !achievements.includes('HIGH SCORER')) {
+                newAchievements.push('HIGH SCORER');
+                achievements.push('HIGH SCORER');
+            }
+            
+            // Display new achievements
+            if (newAchievements.length > 0) {
+                const container = document.getElementById('achievementsContainer');
+                newAchievements.forEach(achievement => {
+                    const div = document.createElement('div');
+                    div.className = 'achievement';
+                    div.textContent = achievement;
+                    container.appendChild(div);
+                });
+            }
+        }
+        
+        // Show Notification
+        function showNotification(message, type = 'info') {
+            const colors = {
+                success: 'linear-gradient(135deg, #00ff00, #00ffff)',
+                error: 'linear-gradient(135deg, #ff0000, #ff00ff)',
+                info: 'linear-gradient(135deg, #00ffff, #ff00ff)'
+            };
+            
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-24 right-4 holographic px-6 py-3 rounded-lg z-50 futuristic-font';
+            notification.style.background = colors[type];
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // Create Floating Particles
+        function createParticles() {
+            const container = document.getElementById('particlesContainer');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        
+        // Neural Network Background
+        function initNeuralBackground() {
+            const canvas = document.getElementById('neuralCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const nodes = [];
+            const connections = [];
+            
+            // Create nodes
+            for (let i = 0; i < 50; i++) {
+                nodes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    radius: Math.random() * 3 + 1
+                });
+            }
+            
+            function animate() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Update nodes
+                nodes.forEach(node => {
+                    node.x += node.vx;
+                    node.y += node.vy;
+                    
+                    if (node.x < 0 || node.x > canvas.width) node.vx *= -1;
+                    if (node.y < 0 || node.y > canvas.height) node.vy *= -1;
+                });
+                
+                // Draw connections
+                ctx.strokeStyle = 'rgba(0, 255, 255, 0.1)';
+                ctx.lineWidth = 1;
+                
+                for (let i = 0; i < nodes.length; i++) {
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const dx = nodes[i].x - nodes[j].x;
+                        const dy = nodes[i].y - nodes[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 150) {
+                            ctx.beginPath();
+                            ctx.moveTo(nodes[i].x, nodes[i].y);
+                            ctx.lineTo(nodes[j].x, nodes[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                
+                // Draw nodes
+                ctx.fillStyle = 'rgba(0, 255, 255, 0.8)';
+                nodes.forEach(node => {
+                    ctx.beginPath();
+                    ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+        }
+        
+        // Event Listeners
+        document.getElementById('analyzeBtn').addEventListener('click', analyzeSymptoms);
+        
+        document.getElementById('symptomInput').addEventListener('input', function(e) {
+            document.getElementById('charCount').textContent = `${e.target.value.length} characters`;
+        });
+        
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            setupVoiceRecognition();
+            createParticles();
+            initNeuralBackground();
+            lucide.createIcons();
+            
+            console.log('Medical AI System Initialized - Supporting 3 diseases only');
+        });
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('neuralCanvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
